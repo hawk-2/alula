@@ -6,7 +6,9 @@ for (const theme of ['light', 'dark']) {
     test.skip(browserName !== 'chromium' || !process.env.ALULA_VISUAL, 'The reference uses Chromium with the capture host fonts.');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/?theme=${theme}`);
-    await page.locator('al-icon-button img').evaluate(image => (image as HTMLImageElement).decode());
+    await page.locator('[data-icon=plus][style]').waitFor();
+    const icon = await page.request.get('/modules/alula-icons/svg/plus.svg');
+    expect(icon.ok()).toBe(true);
     await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
     const actual = await page.screenshot({ animations: 'disabled', fullPage: true });
     const reference = await import('node:fs/promises').then(fs => fs.readFile(resolve(`docs/images/alula-${theme}.png`)));

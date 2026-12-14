@@ -1,5 +1,5 @@
 import { $ } from 'bun';
-import { mkdir, copyFile } from 'node:fs/promises';
+import { mkdir, copyFile, rm } from 'node:fs/promises';
 import { iconNames } from '../packages/icons/src/index.ts';
 import typography from '../design/handoff/typography.json';
 
@@ -20,6 +20,7 @@ await Bun.write('packages/css/dist/styles.css', [
   await Bun.file('packages/css/src/foundations.css').text(),
   typeClasses,
 ].join('\n'));
+await rm('packages/icons/dist/svg', { recursive: true, force: true });
 await mkdir('packages/icons/dist/svg', { recursive: true });
 for (const name of iconNames) await copyFile(
   `packages/icons/node_modules/lucide-static/icons/${name}.svg`, `packages/icons/dist/svg/${name}.svg`);

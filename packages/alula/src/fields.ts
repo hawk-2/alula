@@ -17,8 +17,12 @@ class AlField extends AlFormControl {
     label { display: grid; gap: 4px; font-weight: 500; }
     input, select, textarea {
       width: 100%; min-width: 0; min-block-size: var(--al-control-height, 40px); padding: 6px 12px;
-      border: 1px solid var(--al-field-border, #777b89); border-radius: var(--al-field-radius, 8px);
+      border: 1px solid var(--al-field-outline, color-mix(in srgb, var(--al-field-border, #777b89) 90%, var(--al-field-background, white))); border-radius: var(--al-field-radius, 8px);
       background: var(--al-field-background, white); color: var(--al-field-foreground, #141519); font-weight: 400;
+    }
+    @media (forced-colors: active) {
+      input, select, textarea { border-color: ButtonText; }
+      [aria-invalid=true] { border-color: LinkText; }
     }
     :host([density="compact"]) { --al-control-height: var(--al-size-control-compact, 32px); }
     :host([density="standard"]) { --al-control-height: var(--al-size-control-standard, 40px); }
@@ -161,11 +165,41 @@ export class AlSelect extends AlField {
 /** @customElement al-slider
  * @slot label - Visible label
  * @csspart control - Native range input
+ * @csspart track - Visual range track
+ * @cssproperty --al-slider-fill - Filled track and thumb color
+ * @cssproperty --al-slider-track - Unfilled track color
  */
 export class AlSlider extends AlField {
   static override properties = { ...AlField.properties, min: { type: Number }, max: { type: Number }, step: {}, valueText: { attribute: 'aria-valuetext' } };
   static override styles = [...AlField.styles, css`
-    input { border: 0; padding: 0; accent-color: var(--al-selection-active, #344b80); background: transparent; }
+    label { gap: var(--al-space-8, 8px); }
+    .range {
+      position: relative; display: grid; align-items: center;
+      --_fill: var(--al-slider-fill, var(--al-selection-active, #344b80));
+      --_track: var(--al-slider-track, var(--al-color-outline, #777b89));
+      --_direction: to right;
+    }
+    .range:dir(rtl) { --_direction: to left; }
+    .range:has(:disabled) { --_fill: var(--al-color-on-disabled, #777b89); --_track: var(--al-field-background-disabled, #d9dce5); }
+    [part=track] {
+      position: absolute; inset-inline: 10px; inset-block-start: 50%; translate: 0 -50%; height: 6px;
+      border-radius: 999px; pointer-events: none;
+      background: linear-gradient(var(--_direction), var(--_fill) var(--_ratio), var(--_track) var(--_ratio));
+    }
+    input {
+      appearance: none; position: relative; z-index: 1; display: block; margin: 0; border: 0; padding: 0;
+      min-block-size: var(--al-control-height, 32px); background: transparent; cursor: pointer; color: var(--_fill);
+    }
+    input:disabled { background: transparent; cursor: default; }
+    input::-webkit-slider-runnable-track { background: transparent; }
+    input::-moz-range-track { background: transparent; }
+    input::-webkit-slider-thumb { appearance: none; inline-size: 20px; block-size: 20px; border-radius: 50%; border: 0; background: currentColor; }
+    input::-moz-range-thumb { inline-size: 20px; block-size: 20px; border-radius: 50%; border: 0; background: currentColor; }
+    @media (forced-colors: active) {
+      input { appearance: auto; accent-color: Highlight; }
+      [part=track] { display: none; }
+      input::-webkit-slider-thumb { appearance: auto; }
+    }
   `];
   min = 0;
   max = 100;
@@ -173,8 +207,14 @@ export class AlSlider extends AlField {
   valueText?: string;
   constructor() { super(); this.value = '50'; }
   protected override field() {
-    return html`<input part="control" type="range" min=${this.min} max=${this.max} step=${this.step}
-      .value=${live(this.value)} ?disabled=${this.effectivelyDisabled} aria-label=${ifDefined(this.accessibleName)}
-      aria-valuetext=${ifDefined(this.valueText)} @input=${this.onInput} @change=${this.onChange}>`;
+    const span = this.max - this.min;
+    const percent = span > 0 ? (Number(this.value) - this.min) / span * 100 : 0;
+    const ratio = Number.isFinite(percent) ? Math.max(0, Math.min(percent, 100)) : 0;
+    return html`<span class="range" style="--_ratio:${ratio}%">
+      <span part="track" aria-hidden="true"></span>
+      <input part="control" type="range" min=${this.min} max=${this.max} step=${this.step}
+        .value=${live(this.value)} ?disabled=${this.effectivelyDisabled} aria-label=${ifDefined(this.accessibleName)}
+        aria-valuetext=${ifDefined(this.valueText)} @input=${this.onInput} @change=${this.onChange}>
+    </span>`;
   }
 }

@@ -8,9 +8,6 @@ if (preferred) applyTheme();
 theme.addEventListener('change', applyTheme);
 document.querySelector('#show-dialog').addEventListener('click', () => document.querySelector('#dialog').showModal());
 for (const element of document.querySelectorAll('[data-icon]')) {
-  const image = new Image(20, 20);
-  image.alt = '';
-  image.src = iconUrl(element.dataset.icon);
-  if (element.dataset.icon === 'plus') image.style.filter = 'invert(.45)';
-  element.append(image);
+  const asset = iconUrl(element.dataset.icon).href;
+  element.style.setProperty('--preview-icon', `url("${asset}")`);
 }

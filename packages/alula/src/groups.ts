@@ -46,11 +46,17 @@ export class AlSegment extends AlControl {
     position: { state: true }, radio: { state: true }, tabStop: { state: true },
   };
   static override styles = [foundation, actionStyle, selectionStyle, focus, css`
-    button[data-position] { --al-action-radius: 6px; --al-action-pressed-radius: 0px; }
-    button[data-position="first"], button[data-position="single"] { border-start-start-radius: 24px; border-end-start-radius: 24px; }
-    button[data-position="last"], button[data-position="single"] { border-start-end-radius: 24px; border-end-end-radius: 24px; }
-    button[data-position="first"]:active, button[data-position="single"]:active { border-start-start-radius: 8px; border-end-start-radius: 8px; }
-    button[data-position="last"]:active, button[data-position="single"]:active { border-start-end-radius: 8px; border-end-end-radius: 8px; }
+    button[data-position] {
+      inline-size: 100%; --al-action-radius: var(--al-segment-inner-radius, var(--al-radius-6, 6px));
+      --al-action-pressed-radius: var(--al-segment-pressed-inner-radius, var(--al-radius-0, 0px));
+      --_background: var(--al-connected-segment-surface, var(--al-button-connected-background, white));
+      --_hover: var(--al-color-surface-raised, #d9dce5);
+    }
+    button[data-position]:focus-visible { outline-offset: -2px; }
+    button[data-position="first"], button[data-position="single"] { border-start-start-radius: var(--al-segment-outer-radius, var(--al-radius-24, 24px)); border-end-start-radius: var(--al-segment-outer-radius, var(--al-radius-24, 24px)); }
+    button[data-position="last"], button[data-position="single"] { border-start-end-radius: var(--al-segment-outer-radius, var(--al-radius-24, 24px)); border-end-end-radius: var(--al-segment-outer-radius, var(--al-radius-24, 24px)); }
+    button[data-position="first"]:active, button[data-position="single"]:active { border-start-start-radius: var(--al-segment-pressed-outer-radius, var(--al-radius-8, 8px)); border-end-start-radius: var(--al-segment-pressed-outer-radius, var(--al-radius-8, 8px)); }
+    button[data-position="last"]:active, button[data-position="single"]:active { border-start-end-radius: var(--al-segment-pressed-outer-radius, var(--al-radius-8, 8px)); border-end-end-radius: var(--al-segment-pressed-outer-radius, var(--al-radius-8, 8px)); }
   `];
   value = '';
   selected = false;
@@ -72,11 +78,25 @@ export class AlSegment extends AlControl {
 
 /** @customElement al-segment-group
  * @slot - Segments
+ * @csspart group - Continuous surface behind the segments
+ * @cssproperty --al-segment-group-background - Connected surface background
+ * @cssproperty --al-segment-outer-radius - Resting outside corners
+ * @cssproperty --al-segment-inner-radius - Resting inside corners
  * @fires change - User selection changed
  */
 export class AlSegmentGroup extends LitElement {
   static override properties = { mode: { reflect: true }, value: {}, values: { attribute: false }, label: { attribute: 'aria-label' } };
-  static override styles = css`div { display: inline-flex; flex-wrap: wrap; gap: var(--al-space-4, 4px); }`;
+  static override styles = css`
+    :host { display: inline-block; max-inline-size: 100%; }
+    [part=group] { display: inline-flex; max-inline-size: 100%; gap: var(--al-space-4, 4px);
+      padding: 2px; border-radius: var(--al-segment-outer-radius, var(--al-radius-24, 24px));
+      background: var(--al-segment-group-background,
+        color-mix(in srgb, var(--al-color-outline, #777b89) 17%, var(--al-color-surface, white)));
+      --al-connected-segment-surface: var(--al-button-connected-background, white);
+    }
+    ::slotted(al-segment) { min-inline-size: 0; display: flex; }
+    @media (forced-colors: active) { [part=group] { outline: 1px solid ButtonText; } }
+  `;
   mode: 'single' | 'multiple' = 'single';
   value?: string;
   values?: string[];
@@ -118,7 +138,7 @@ export class AlSegmentGroup extends LitElement {
     if (next) { event.preventDefault(); this.select(next); next.focus(); }
   }
   protected override render() {
-    return html`<div role=${this.mode === 'multiple' ? 'group' : 'radiogroup'} aria-label=${ifDefined(this.label || undefined)}
+    return html`<div part="group" role=${this.mode === 'multiple' ? 'group' : 'radiogroup'} aria-label=${ifDefined(this.label || undefined)}
       @click=${this.onClick} @keydown=${this.onKey}><slot @slotchange=${this.sync}></slot></div>`;
   }
 }

@@ -38,7 +38,7 @@ try {
   const manifest = await Bun.file(resolve(consumer, 'node_modules/@hawk2/alula/dist/custom-elements.json')).json();
   const declarations = manifest.modules.flatMap((module: any) => module.declarations ?? []).filter((decl: any) => decl.tagName);
   assert.equal(new Set(declarations.map((decl: any) => decl.tagName)).size, 27);
-  const talonPath = resolve('../talon');
+  const talonPath = resolve(process.env.ALULA_TALON_ROOT ?? '../talon');
   const hasTalon = await Bun.file(resolve(talonPath, 'index.html')).exists();
   server = Bun.spawn(['bun', 'apps/playground/server.ts'], {
     env: { ...process.env, PORT: '4182', ALULA_CONSUMER_ROOT: consumer, ...(hasTalon ? { ALULA_TALON_ROOT: talonPath } : {}) },
@@ -57,9 +57,11 @@ try {
     await page.goto(local);
     await page.getByRole('button', { name: 'Continue' }).waitFor();
     assert.equal(await page.getByRole('button', { name: 'Continue' }).evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(52, 75, 128)');
-    assert(await page.locator('[data-icon=plus] img').evaluate(image => (image as HTMLImageElement).naturalWidth > 0));
+    const icon = await page.request.get(`${local}/modules/alula-icons/svg/plus.svg`);
+    assert(icon.ok() && (await icon.text()).includes('<svg'));
+    assert.match(await page.locator('[data-icon=plus]').evaluate(element => getComputedStyle(element).maskImage), /plus\.svg/);
     await page.goto(`${local}/fixture`);
-    await page.locator('body[data-ready=true]').waitFor();
+    await page.locator('body[data-ready=true]').waitFor({ state: 'attached' });
     if (hasTalon) {
       await page.goto(`${local}/talon/`);
       await page.getByRole('button', { name: 'Save preview' }).click();

@@ -14,7 +14,8 @@ export const actionStyle = css`
     transition: border-radius var(--al-motion-duration-quick, 0ms) var(--al-motion-easing-standard, linear);
   }
   button:hover { background: var(--_hover, var(--_background)); color: var(--_hover-color, var(--_foreground)); }
-  button:active { border-radius: var(--al-action-pressed-radius, 6px); background: var(--_pressed, var(--_hover, var(--_background))); }
+  button:active { border-radius: var(--al-action-pressed-radius, 6px); background: var(--_pressed, var(--_hover, var(--_background)));
+    color: var(--_hover-color, var(--_foreground)); }
   button:disabled { border-color: transparent; background: var(--al-button-disabled-background, #d9dce5); color: var(--al-button-disabled-foreground, #777b89); }
   :host([density="compact"]) button { --al-control-height: var(--al-size-control-compact, 32px); --al-density-radius: 8px; --al-density-padding: 12px; }
   :host([density="standard"]) button { --al-control-height: var(--al-size-control-standard, 40px); --al-density-radius: 12px; --al-density-padding: 16px; }
@@ -49,6 +50,7 @@ export class AlButton extends AlFormControl {
     :host([variant="outline"]) button {
       --_background: transparent; --_foreground: var(--al-button-outline-foreground, #344b80);
       --_hover: var(--al-color-selected, #e0e7ff); --_hover-color: var(--al-color-on-selected, #19274a);
+      --_pressed: var(--_hover);
     }
     :host([variant="outline"]) button:not(:disabled) { border-color: var(--al-button-outline-border, #777b89); }
   `, focus];

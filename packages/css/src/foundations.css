@@ -18,7 +18,8 @@
   box-sizing: border-box;
   height: var(--al-control-height);
   padding: var(--al-space-8) var(--al-space-16);
-  border-block-end: var(--al-stroke-1) solid var(--al-color-outline);
+  border-block-end: var(--al-stroke-1) solid var(--al-table-divider,
+    color-mix(in srgb, var(--al-color-outline) 34%, transparent));
   text-align: start;
   overflow-wrap: anywhere;
 }

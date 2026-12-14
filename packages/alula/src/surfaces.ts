@@ -31,6 +31,8 @@ export class AlNavItem extends AlControl {
  * @slot heading - Card heading
  * @slot - Card body
  * @slot footer - Card footer
+ * @csspart container - Card surface
+ * @cssproperty --al-card-radius - Card corner radius
  * @csspart header - Heading wrapper
  * @csspart body - Body wrapper
  * @csspart footer - Footer wrapper
@@ -39,7 +41,7 @@ export class AlCard extends LitElement {
   static override properties = { emphasis: { reflect: true } };
   static override styles = [foundation, css`
     :host { display: block; }
-    article { display: grid; gap: 12px; padding: 24px; border: 1px solid transparent; border-radius: 16px;
+    article { display: grid; gap: 12px; padding: 24px; border: 1px solid transparent; border-radius: var(--al-card-radius, 16px);
       background: var(--al-surface-card-background, white); overflow-wrap: anywhere; }
     :host([emphasis=outlined]) article { border-color: var(--al-color-outline, #777b89); }
     :host([emphasis=raised]) article { background: var(--al-surface-card-background-raised, #d9dce5); }
@@ -54,7 +56,7 @@ export class AlCard extends LitElement {
     slot.parentElement!.hidden = !slot.assignedNodes().length;
   }
   protected override render() {
-    return html`<article><header part="header" hidden><slot name="heading" @slotchange=${this.check}></slot></header>
+    return html`<article part="container"><header part="header" hidden><slot name="heading" @slotchange=${this.check}></slot></header>
       <div part="body"><slot></slot></div><footer part="footer" hidden><slot name="footer" @slotchange=${this.check}></slot></footer></article>`;
   }
 }

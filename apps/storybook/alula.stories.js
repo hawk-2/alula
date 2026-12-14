@@ -1,4 +1,4 @@
-import { iconUrl } from '../../packages/icons/dist/index.js';
+import plusIcon from '../../packages/icons/dist/svg/plus.svg?url';
 
 export default { title: 'Alula/Components' };
 
@@ -16,6 +16,7 @@ const markup = (source, setup) => () => {
     .sample > div { display: grid; justify-items: start; gap: 8px; }
     section + section { margin-block-start: 28px; }
     section > h2 { margin-block: 0 12px; }
+    .plus-icon { display: inline-block; width: 20px; height: 20px; background: currentColor; mask: url("${plusIcon}") center / contain no-repeat; }
     al-text-field, al-textarea, al-select, al-slider, al-progress { width: min(16rem, 100%); }
   </style>${source}`;
   setup?.(element);
@@ -29,9 +30,9 @@ export const Actions = {
       `<al-button density="${density}" variant="${variant}">Continue</al-button>
       <al-button density="${density}" variant="${variant}" disabled>Unavailable</al-button>`)).join('') +
     row('icon', `<al-icon-button density="${density}" aria-label="Add">
-      <img width="20" height="20" alt="" src="${iconUrl('plus')}"></al-icon-button>
+      <span class="plus-icon" aria-hidden="true"></span></al-icon-button>
       <al-icon-button density="${density}" aria-label="Add" disabled>
-      <img width="20" height="20" alt="" src="${iconUrl('plus')}"></al-icon-button>`))).join('')),
+      <span class="plus-icon" aria-hidden="true"></span></al-icon-button>`))).join('')),
 };
 
 export const Fields = {

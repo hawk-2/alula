@@ -151,3 +151,90 @@ test('native range keyboard, quiet property changes and forced colors', async ({
     await expect(slider).toHaveCSS('outline-style', 'solid');
   }
 });
+
+for (const theme of ['light', 'dark']) {
+  test(`rendered button contrast across interaction states in ${theme} mode`, async ({ page }) => {
+    await fill(page, `<section data-al-theme="${theme}" style="background:var(--al-color-surface);padding:16px">
+      <al-button>Filled</al-button><al-button variant="tonal">Tonal</al-button>
+      <al-button variant="outline">Outline</al-button></section>`);
+    for (const label of ['Filled', 'Tonal', 'Outline']) {
+      const button = page.getByRole('button', { name: label });
+      const ratio = () => button.evaluate(element => {
+        const style = getComputedStyle(element);
+        const background = style.backgroundColor === 'rgba(0, 0, 0, 0)'
+          ? getComputedStyle(document.querySelector('section')!).backgroundColor : style.backgroundColor;
+        function luminance(color: string) {
+          const channels = color.match(/\d+/g)!.slice(0, 3).map(Number).map(channel => {
+            const srgb = channel / 255;
+            return srgb <= .04045 ? srgb / 12.92 : ((srgb + .055) / 1.055) ** 2.4;
+          });
+          return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+        }
+        const pair = [luminance(style.color), luminance(background)];
+        return (Math.max(...pair) + .05) / (Math.min(...pair) + .05);
+      });
+      expect(await ratio()).toBeGreaterThanOrEqual(4.5);
+      await button.hover();
+      expect(await ratio()).toBeGreaterThanOrEqual(4.5);
+      await page.mouse.down();
+      expect(await ratio()).toBeGreaterThanOrEqual(4.5);
+      await page.mouse.up();
+      await page.mouse.move(0, 0);
+    }
+  });
+}
+
+test('connected corners adapt to position, press and RTL', async ({ page }) => {
+  await fill(page, `<al-segment-group aria-label="Layout" value="daily" dir="rtl">
+    <al-segment value="daily">Daily</al-segment><al-segment value="weekly">Weekly</al-segment><al-segment value="monthly">Monthly</al-segment>
+  </al-segment-group><al-segment-group aria-label="Single"><al-segment value="only">Only</al-segment></al-segment-group>`);
+  const first = page.getByRole('radio', { name: 'Daily' });
+  const middle = page.getByRole('radio', { name: 'Weekly' });
+  const last = page.getByRole('radio', { name: 'Monthly' });
+  const only = page.getByRole('radio', { name: 'Only' });
+  await expect(first).toHaveCSS('border-top-right-radius', '24px');
+  await expect(first).toHaveCSS('border-top-left-radius', '6px');
+  await expect(last).toHaveCSS('border-top-left-radius', '24px');
+  await expect(only).toHaveCSS('border-top-right-radius', '24px');
+  await expect(only).toHaveCSS('border-top-left-radius', '24px');
+  await middle.hover();
+  await page.mouse.down();
+  await expect(middle).toHaveCSS('border-top-left-radius', '0px');
+  await expect(middle).toHaveCSS('border-top-right-radius', '0px');
+  await page.mouse.up();
+  await expect(middle).toBeChecked();
+});
+
+for (const theme of ['light', 'dark']) {
+  test(`softened field outline and icon remain distinct in ${theme} mode`, async ({ page }) => {
+    await page.goto(`/?theme=${theme}`);
+    await expect(page.locator('[data-icon=plus][style]')).toBeVisible();
+    const ratios = await page.evaluate(() => {
+      const field = document.querySelector('al-text-field')!.shadowRoot!.querySelector('input')!;
+      const icon = document.querySelector('[data-icon=plus]')!;
+      const iconButton = document.querySelector('al-icon-button')!.shadowRoot!.querySelector('button')!;
+      const context = document.createElement('canvas').getContext('2d')!;
+      function luminance(color: string) {
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        const pixel = context.getImageData(0, 0, 1, 1).data;
+        const channels = Array.from(pixel.slice(0, 3), channel => {
+          const srgb = channel / 255;
+          return srgb <= .04045 ? srgb / 12.92 : ((srgb + .055) / 1.055) ** 2.4;
+        });
+        return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+      }
+      function contrast(foreground: string, background: string) {
+        const pair = [luminance(foreground), luminance(background)];
+        return (Math.max(...pair) + .05) / (Math.min(...pair) + .05);
+      }
+      const fieldStyle = getComputedStyle(field);
+      return {
+        field: contrast(fieldStyle.borderTopColor, fieldStyle.backgroundColor),
+        icon: contrast(getComputedStyle(icon).backgroundColor, getComputedStyle(iconButton).backgroundColor),
+      };
+    });
+    expect(ratios.field).toBeGreaterThanOrEqual(3);
+    expect(ratios.icon).toBeGreaterThanOrEqual(3);
+  });
+}

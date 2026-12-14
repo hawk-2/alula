@@ -133,6 +133,8 @@ bun run dev
 
 Open `http://127.0.0.1:4173` for the vanilla HTML preview. Run `bun run storybook` for the component stories.
 
+See the [usage guide](docs/usage.md) for package imports, themes, and component composition.
+
 ### Technology
 
 - **Lit** — lightweight Web Components.
