@@ -61,7 +61,9 @@ class AlField extends AlFormControl {
     if (!input) return;
     if (input.value !== this.value) input.value = this.value;
     if (input.type === 'range') this.value = input.value;
-    this.internals.setFormValue(this.effectivelyDisabled ? null : input.value);
+    const selectedOption = input instanceof HTMLSelectElement ? input.selectedOptions[0] : undefined;
+    const omitOption = input instanceof HTMLSelectElement && (!selectedOption || selectedOption.matches(':disabled'));
+    this.internals.setFormValue(this.effectivelyDisabled || omitOption ? null : input.value);
     const error = this.customError || (this.invalid ? 'Check this value.' : '');
     input.setCustomValidity(error);
     this.internals.setValidity(input.validity, input.validationMessage, input);
@@ -136,7 +138,10 @@ export class AlSelect extends AlField {
   private observer = new MutationObserver(() => this.copyOptions());
   override connectedCallback() {
     super.connectedCallback();
-    this.observer.observe(this, { childList: true, subtree: true, attributes: true, characterData: true });
+    this.observer.observe(this, {
+      childList: true, subtree: true, attributes: true, characterData: true,
+      attributeFilter: ['selected', 'disabled', 'label', 'value', 'slot'],
+    });
     this.copyOptions();
   }
   override disconnectedCallback() { this.observer.disconnect(); super.disconnectedCallback(); }
@@ -144,11 +149,10 @@ export class AlSelect extends AlField {
     this.options = Array.from(this.children).filter((node): node is HTMLOptionElement | HTMLOptGroupElement =>
       node.matches('option:not([slot]), optgroup:not([slot])')).map(node => node.cloneNode(true) as typeof node);
     if (!this.initialized && this.options.length) {
-      const options = this.options.flatMap(node => node.localName === 'option' ? [node as HTMLOptionElement] :
-        Array.from(node.querySelectorAll('option')));
-      const initial = options.find(option => option.defaultSelected) ?? options[0];
       if (!this.hasAttribute('value') && this.value === '') {
-        this.value = initial?.value ?? '';
+        const select = this.ownerDocument.createElement('select');
+        select.append(...this.options);
+        this.value = select.value;
         this.initialValue = this.value;
       }
       this.initialized = true;

@@ -23,11 +23,15 @@ Local tooling used Bun 1.4.5, Node 26.15.0, TypeScript 7.0.2, Lit 3.3.3, Style D
 
 Packed sizes before publication review were 7,584 B for tokens, 3,008 B for CSS, 4,362 B for icons, 1,353 B for motion, and 31,287 B for components. No formal budgets have been approved. The packages carry the project’s MIT license. The official Lucide assets carry their upstream ISC and Feather notices. The preview uses local fallback fonts.
 
+## Follow-up review
+
+Reviewed narrow-screen overlays, forms with changing options, and tabs updated after first render. Menus now choose the side with sufficient space, stay inside the horizontal viewport in LTR and RTL, and preserve keyboard focus. Selects follow native option default selection and omit disabled options from form submission. Required radio groups update validity and submitted values when choices are disabled or removed. Tabs reconcile active panels and keep their generated IDs distinct after insertion. Each case has browser regression coverage.
+
 ## Outstanding stable-release gates
 
 - Lock and approve the v1 APIs, browser support matrix, and the candidate’s OKLCH deferral. Review npm scope ownership, install access, dependency notices and size budgets.
 - Complete per-variant visual sign-off against the light and dark Figma library specimens. The vanilla preview exercises the component palette and geometry in a different page layout. Browser-native select arrows, UI typography fallbacks, intrinsic specimen widths, and outside focus rings are known departures from fixed Figma specimens. Connected controls use the Figma corner sizes with a shared tonal surface, the native range has a custom 6 px track and 20 px thumb, and the preview uses 24 px card corners. Field outlines retain a tested 3:1 minimum against field backgrounds in both themes. Storybook illustrates hover, pressed and focus using live interaction. Screenshots cover the two preview compositions. A dedicated baseline for every component state is pending.
 - Complete manual keyboard, screen-reader, zoom/reflow, forced-colors, touch target, and state contrast review across the full component inventory. Current axe checks, behavioral tests, and rendered button contrast checks are scoped evidence.
-- Review menu positioning and form edge cases, including programmatically replaced labels, implicit submission from a shadow input, native select option cloning, and dialog closure/focus in nested modal combinations.
+- Review menu placement inside clipping ancestors, programmatically replaced labels, implicit submission from a shadow input, and dialog closure and focus in nested modal combinations.
 - Obtain Figma library edit access to apply Code Connect maps and review library publication. No Code Connect maps were written to Figma.
 - Approve the release and rollback procedure. If stable publication is later approved, publish the packages from a verified clean build, then confirm installs from the registry. If a stable package is faulty, deprecate the affected version and publish a corrected patch. Stable version promotion, tags, and package or Figma publication require maintainer approval.

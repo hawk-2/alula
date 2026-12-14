@@ -153,12 +153,25 @@ export class AlRadioGroup extends AlFormControl {
   value?: string;
   label = '';
   private defaultValue?: string;
+  private observer = new MutationObserver(records => {
+    if (records.some(record => record.target instanceof AlRadio && record.target.parentElement === this)) this.sync();
+  });
+  override connectedCallback() {
+    super.connectedCallback();
+    this.observer.observe(this, { subtree: true, attributes: true, attributeFilter: ['disabled', 'value'] });
+    this.requestUpdate();
+  }
+  override disconnectedCallback() {
+    this.observer.disconnect();
+    super.disconnectedCallback();
+  }
   private get radios() { return Array.from(this.children).filter((item): item is AlRadio => item instanceof AlRadio); }
   private sync() {
     const radios = this.radios;
-    if (!radios.length) return;
-    this.defaultValue ??= this.getAttribute('value') ?? radios.find(radio => radio.checked)?.value ?? '';
-    this.value ??= this.defaultValue;
+    if (radios.length) {
+      this.defaultValue ??= this.getAttribute('value') ?? radios.find(radio => radio.checked)?.value ?? '';
+      this.value ??= this.defaultValue;
+    }
     const selected = radios.find(item => item.value === this.value);
     const focusItem = selected && !selected.disabled ? selected : radios.find(radio => !radio.disabled);
     for (const radio of radios) radio.configure(radio === selected, radio === focusItem ? 0 : -1, this.effectivelyDisabled);
@@ -196,7 +209,7 @@ export class AlRadioGroup extends AlFormControl {
  * @csspart indicator - Selection underline
  */
 export class AlTab extends AlControl {
-  static override properties = { ...AlControl.properties, value: {}, selected: { type: Boolean, reflect: true } };
+  static override properties = { ...AlControl.properties, value: { reflect: true }, selected: { type: Boolean, reflect: true } };
   static override styles = [foundation, actionStyle, selectionStyle, focus, css`
     :host { display: inline-block; cursor: pointer; border-radius: 12px; }
     [part=control] { display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -236,7 +249,20 @@ export class AlTabs extends LitElement {
   orientation: 'horizontal' | 'vertical' = 'horizontal';
   label = '';
   private static serial = 0;
-  private panelIdPrefix = `al-tabs-${++AlTabs.serial}`;
+  private idPrefix = `al-tabs-${++AlTabs.serial}`;
+  private nextId = 0;
+  private observer = new MutationObserver(records => {
+    if (records.some(record => record.target instanceof HTMLElement && record.target.parentElement === this)) this.sync();
+  });
+  override connectedCallback() {
+    super.connectedCallback();
+    this.observer.observe(this, { subtree: true, attributes: true, attributeFilter: ['disabled', 'value', 'data-al-panel'] });
+    this.requestUpdate();
+  }
+  override disconnectedCallback() {
+    this.observer.disconnect();
+    super.disconnectedCallback();
+  }
   private get tabs() { return Array.from(this.children).filter((item): item is AlTab => item instanceof AlTab && item.slot === 'tabs'); }
   private sync() {
     const tabs = this.tabs;
@@ -244,23 +270,23 @@ export class AlTabs extends LitElement {
       tabs.find(tab => !tab.disabled && tab.selected) ?? tabs.find(tab => !tab.disabled);
     this.value = active?.value;
     const panels = Array.from(this.querySelectorAll<HTMLElement>(':scope > [data-al-panel]'));
-    tabs.forEach((tab, index) => {
+    for (const tab of tabs) {
       const panel = panels.find(panel => panel.dataset.alPanel === tab.value);
-      tab.id ||= `${this.panelIdPrefix}-tab-${index}`;
+      tab.id ||= `${this.idPrefix}-tab-${++this.nextId}`;
       tab.selected = tab === active;
       tab.setAttribute('role', 'tab');
       tab.tabIndex = tab.selected ? 0 : -1;
       tab.setAttribute('aria-selected', String(tab.selected));
       tab.setAttribute('aria-disabled', String(tab.disabled));
       if (panel) {
-        panel.id ||= `${this.panelIdPrefix}-panel-${index}`;
+        panel.id ||= `${this.idPrefix}-panel-${++this.nextId}`;
         panel.setAttribute('role', 'tabpanel');
         panel.setAttribute('aria-labelledby', tab.id);
         panel.hidden = !tab.selected;
         panel.tabIndex = 0;
         tab.setAttribute('aria-controls', panel.id);
       } else tab.removeAttribute('aria-controls');
-    });
+    }
     for (const panel of panels) if (!tabs.some(tab => tab.value === panel.dataset.alPanel)) panel.hidden = true;
   }
   protected override updated() { this.sync(); }

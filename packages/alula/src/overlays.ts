@@ -17,7 +17,7 @@ export class AlMenuItem extends AlControl {
   static override styles = [foundation, focus, css`
     :host { display: block; }
     button { width: 100%; min-height: 40px; text-align: start; color: inherit; border: 0; border-radius: 8px;
-      background: transparent; padding: 8px 12px; }
+      background: transparent; padding: 8px 12px; overflow-wrap: anywhere; }
     button:hover { background: var(--al-color-surface-raised, #d9dce5); }
     button[aria-checked=true] { background: var(--al-color-selected, #e0e7ff); color: var(--al-color-on-selected, #19274a); }
     button:disabled { color: var(--al-color-on-disabled, #777b89); }
@@ -48,9 +48,12 @@ export class AlMenu extends LitElement {
   static override styles = [foundation, css`
     :host { display: inline-block; position: relative; }
     [part=panel] { position: absolute; z-index: 5; inset-block-start: calc(100% + 4px); inset-inline-start: 0;
-      min-inline-size: max(100%, 10rem); max-inline-size: 80vw; max-block-size: 50vh; overflow: auto;
+      inline-size: max-content; min-inline-size: min(max(100%, 10rem), calc(100vw - 16px));
+      max-inline-size: calc(100vw - 16px); max-block-size: 50vh; overflow: auto;
+      translate: var(--_inline-shift, 0px) 0;
       padding: 4px; border-radius: 12px; background: var(--al-color-surface, white);
       border: 1px solid var(--al-color-outline, #777b89); box-shadow: 0 4px 16px #0002; }
+    [part=panel][data-above] { inset-block-start: auto; inset-block-end: calc(100% + 4px); }
   `];
   open = false;
   label = 'Commands';
@@ -58,6 +61,27 @@ export class AlMenu extends LitElement {
   private entry: 'first' | 'last' = 'first';
   private get items() { return Array.from(this.children).filter((item): item is AlMenuItem => item instanceof AlMenuItem && !item.disabled); }
   private get trigger() { return this.querySelector<HTMLElement>(':scope > [slot=trigger]'); }
+  private get panel() { return this.renderRoot?.querySelector<HTMLElement>('[part=panel]'); }
+  private position = () => {
+    const panel = this.panel;
+    if (!this.open || !panel) return;
+    const viewport = this.ownerDocument.documentElement;
+    const anchor = this.getBoundingClientRect();
+    const margin = 8;
+    const gap = 4;
+    panel.style.removeProperty('--_inline-shift');
+    panel.style.removeProperty('max-block-size');
+    panel.removeAttribute('data-above');
+    const below = viewport.clientHeight - anchor.bottom - gap - margin;
+    const above = anchor.top - gap - margin;
+    const flip = panel.getBoundingClientRect().height > below && above > below;
+    panel.toggleAttribute('data-above', flip);
+    const available = Math.max(0, flip ? above : below);
+    panel.style.maxBlockSize = `min(50vh, ${available}px)`;
+    const rect = panel.getBoundingClientRect();
+    const left = Math.max(margin, Math.min(rect.left, viewport.clientWidth - margin - rect.width));
+    panel.style.setProperty('--_inline-shift', `${left - rect.left}px`);
+  };
   private configureTrigger() {
     this.trigger?.setAttribute('aria-haspopup', 'menu');
     this.trigger?.setAttribute('aria-expanded', String(this.open));
@@ -65,21 +89,41 @@ export class AlMenu extends LitElement {
   override connectedCallback() {
     super.connectedCallback();
     this.ownerDocument.addEventListener('pointerdown', this.outside, true);
+    if (this.open) {
+      this.startPositioning();
+      this.updateComplete.then(this.position);
+    }
   }
   override disconnectedCallback() {
     this.ownerDocument.removeEventListener('pointerdown', this.outside, true);
+    this.stopPositioning();
     super.disconnectedCallback();
+  }
+  private startPositioning() {
+    this.ownerDocument.addEventListener('scroll', this.repositionOnScroll, true);
+    this.ownerDocument.defaultView?.addEventListener('resize', this.position);
+  }
+  private stopPositioning() {
+    this.ownerDocument.removeEventListener('scroll', this.repositionOnScroll, true);
+    this.ownerDocument.defaultView?.removeEventListener('resize', this.position);
   }
   protected override updated(changes: Map<string, unknown>) {
     this.configureTrigger();
-    if (changes.has('open') && this.open) {
+    if (this.open) this.position();
+    if (!changes.has('open')) return;
+    if (this.open) {
+      if (this.isConnected) this.startPositioning();
       this.restore = deepActive(this.ownerDocument);
       const item = this.entry === 'last' ? this.items.at(-1) : this.items[0];
-      item?.focus();
-      if (!item) this.renderRoot.querySelector<HTMLElement>('[part=panel]')?.focus();
+      item?.focus({ preventScroll: true });
+      if (!item) this.panel?.focus({ preventScroll: true });
       this.entry = 'first';
-    }
+    } else this.stopPositioning();
   }
+  private repositionOnScroll = (event: Event) => {
+    const panel = this.panel;
+    if (panel && !event.composedPath().includes(panel)) this.position();
+  };
   private outside = (event: Event) => { if (this.open && !event.composedPath().includes(this)) this.dismiss(false); };
   private dismiss(restore: boolean) {
     this.open = false;

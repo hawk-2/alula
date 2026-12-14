@@ -238,3 +238,76 @@ for (const theme of ['light', 'dark']) {
     expect(ratios.icon).toBeGreaterThanOrEqual(3);
   });
 }
+
+test('select respects native option defaults and successful form values', async ({ page }) => {
+  await fill(page, `<form><al-select name="plan" label="Plan" required>
+    <optgroup label="Retired plans" disabled><option value="retired">Retired</option></optgroup>
+    <option value="free">Free</option><option value="pro">Pro</option>
+  </al-select></form>`);
+  const select = page.getByRole('combobox', { name: 'Plan' });
+  await expect(select).toHaveValue('free');
+  await select.selectOption('pro');
+  const form = page.locator('form');
+  expect(await form.evaluate(form => new FormData(form).get('plan'))).toBe('pro');
+  await page.locator('al-select > option[value=pro]').evaluate(option => option.setAttribute('disabled', ''));
+  await expect.poll(() => form.evaluate(form => new FormData(form).has('plan'))).toBe(false);
+  await form.evaluate(form => form.reset());
+  await expect(select).toHaveValue('free');
+  expect(await form.evaluate(form => new FormData(form).get('plan'))).toBe('free');
+});
+
+test('tabs keep unique relationships after insertion and disabling', async ({ page }) => {
+  await fill(page, `<al-tabs aria-label="Dynamic pages">
+    <al-tab value="one" slot="tabs">One</al-tab><al-tab value="two" slot="tabs">Two</al-tab>
+    <div data-al-panel="one">First panel</div><div data-al-panel="two">Second panel</div></al-tabs>`);
+  await expect(page.getByRole('tabpanel', { name: 'One' })).toBeVisible();
+  await page.locator('al-tabs').evaluate(tabs => {
+    tabs.insertAdjacentHTML('afterbegin', '<al-tab value="zero" slot="tabs">Zero</al-tab><div data-al-panel="zero">New panel</div>');
+  });
+  const zero = page.getByRole('tab', { name: 'Zero' });
+  const one = page.getByRole('tab', { name: 'One' });
+  await expect(zero).toHaveAttribute('aria-controls', /.+/);
+  expect(await zero.getAttribute('id')).not.toBe(await one.getAttribute('id'));
+  expect(await zero.getAttribute('aria-controls')).not.toBe(await one.getAttribute('aria-controls'));
+  await zero.click();
+  await expect(page.getByRole('tabpanel', { name: 'Zero' })).toBeVisible();
+  await zero.evaluate(tab => { (tab as HTMLElement & { disabled: boolean }).disabled = true; });
+  await expect(zero).toHaveAttribute('aria-disabled', 'true');
+  await expect(zero).toHaveAttribute('tabindex', '-1');
+  await expect(page.getByRole('tabpanel', { name: 'One' })).toBeVisible();
+});
+
+for (const direction of ['ltr', 'rtl']) {
+  test(`command menu stays within the viewport in ${direction}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 360 });
+    await fill(page, `<al-menu dir="${direction}" style="position:fixed;bottom:8px;${direction === 'ltr' ? 'right' : 'left'}:8px">
+      <button slot="trigger">Open</button><al-menu-item>Manage workspace settings</al-menu-item><al-menu-item>Export data</al-menu-item>
+    </al-menu>`);
+    await page.getByRole('button', { name: 'Open' }).press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Manage workspace settings' })).toBeFocused();
+    const menu = await page.getByRole('menu').boundingBox();
+    const trigger = await page.getByRole('button', { name: 'Open' }).boundingBox();
+    expect(menu!.x).toBeGreaterThanOrEqual(7);
+    expect(menu!.x + menu!.width).toBeLessThanOrEqual(353);
+    expect(menu!.y + menu!.height).toBeLessThan(trigger!.y);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Open' })).toBeFocused();
+  });
+}
+
+test('required radio groups reconcile disabled and removed options', async ({ page }) => {
+  await fill(page, `<form><al-radio-group required name="plan" aria-label="Plan">
+    <al-radio value="one" checked>One</al-radio><al-radio value="two">Two</al-radio>
+  </al-radio-group></form>`);
+  const form = page.locator('form');
+  const valid = () => form.evaluate(form => form.checkValidity());
+  await expect.poll(valid).toBe(true);
+  await page.locator('al-radio[value=one]').evaluate(radio => radio.setAttribute('disabled', ''));
+  await expect.poll(valid).toBe(false);
+  expect(await form.evaluate(form => new FormData(form).has('plan'))).toBe(false);
+  await page.getByRole('radio', { name: 'Two' }).click();
+  expect(await valid()).toBe(true);
+  await page.locator('al-radio-group').evaluate(group => group.replaceChildren());
+  await expect.poll(valid).toBe(false);
+  expect(await form.evaluate(form => new FormData(form).has('plan'))).toBe(false);
+});

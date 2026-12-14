@@ -86,6 +86,7 @@ export class AlCheckbox extends AlChoice {
  * @csspart control - Native radio
  */
 export class AlRadio extends AlChoice {
+  static override properties = { ...AlChoice.properties, value: { reflect: true } };
   static override styles = [...AlChoice.styles, css`
     input { border-radius: 50%; }
     input:checked { background: var(--al-color-surface, white); color: var(--al-selection-active, #344b80); border-color: currentColor; }
