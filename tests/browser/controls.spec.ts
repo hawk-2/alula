@@ -311,3 +311,60 @@ test('required radio groups reconcile disabled and removed options', async ({ pa
   await expect.poll(valid).toBe(false);
   expect(await form.evaluate(form => new FormData(form).has('plan'))).toBe(false);
 });
+
+test('Enter in a shadow field submits its owning form through the default submit button', async ({ page }) => {
+  await fill(page, `<form id="search">
+    <al-text-field name="q" label="Search" required></al-text-field><output></output>
+  </form><al-button type="submit" form="search" name="action" value="find">Find</al-button>`);
+  await page.locator('form').evaluate(form => form.addEventListener('submit', event => {
+    event.preventDefault();
+    form.querySelector('output')!.textContent = JSON.stringify([...new FormData(form, event.submitter)]);
+  }));
+  const field = page.getByRole('textbox', { name: 'Search' });
+  await field.press('Enter');
+  await expect(page.locator('output')).toBeEmpty();
+  await field.fill('Alula');
+  await field.press('Enter');
+  await expect(page.locator('output')).toHaveText('[["q","Alula"],["action","find"]]');
+});
+
+test('menu commands remain clickable beyond a clipping ancestor', async ({ page }) => {
+  await fill(page, `<div style="overflow:hidden;height:40px;width:80px">
+    <al-menu><button slot="trigger">Options</button><al-menu-item>Run command</al-menu-item></al-menu>
+  </div><output></output>`);
+  await page.locator('al-menu-item').evaluate(item => {
+    item.addEventListener('click', () => { document.querySelector('output')!.textContent = 'Command ran'; });
+  });
+  await page.getByRole('button', { name: 'Options' }).click();
+  await page.getByRole('menuitem', { name: 'Run command' }).click();
+  await expect(page.locator('output')).toHaveText('Command ran');
+  await expect(page.getByRole('button', { name: 'Options' })).toBeFocused();
+});
+
+test('nested modals restore focus one dialog at a time', async ({ page }) => {
+  await fill(page, `<button id="launch">Launch settings</button><al-dialog id="outer" aria-label="Settings">
+    <button id="edit">Edit account</button><al-dialog id="inner" aria-label="Account"><button autofocus>Account action</button></al-dialog>
+  </al-dialog>`);
+  await page.locator('main').evaluate(main => {
+    main.querySelector('#launch')!.addEventListener('click', () => main.querySelector('al-dialog#outer')!.showModal());
+    main.querySelector('#edit')!.addEventListener('click', () => main.querySelector('al-dialog#inner')!.showModal());
+  });
+  await page.getByRole('button', { name: 'Launch settings' }).click();
+  await page.getByRole('button', { name: 'Edit account' }).click();
+  await expect(page.getByRole('button', { name: 'Account action' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Account' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Edit account' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Launch settings' })).toBeFocused();
+});
+
+test('replacing and editing an externally associated label updates the accessible name', async ({ page }) => {
+  await fill(page, '<label for="alias">Old label</label><al-text-field id="alias"></al-text-field>');
+  await expect(page.getByRole('textbox', { name: 'Old label' })).toBeVisible();
+  await page.locator('label[for=alias]').evaluate(label => { label.outerHTML = '<label for="alias"><span>New label</span></label>'; });
+  await expect(page.getByRole('textbox', { name: 'New label' })).toBeVisible();
+  await page.locator('label[for=alias] span').evaluate(label => { label.firstChild!.textContent = 'Updated label'; });
+  await expect(page.getByRole('textbox', { name: 'Updated label' })).toBeVisible();
+});

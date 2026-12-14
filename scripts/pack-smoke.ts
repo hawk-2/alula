@@ -7,11 +7,13 @@ import { chromium } from '@playwright/test';
 
 const consumer = await mkdtemp(resolve(tmpdir(), 'alula-pack-'));
 const tarballs: string[] = [];
+const proposedBudget = 50_000;
+let combinedBytes = 0;
 let server: ReturnType<typeof Bun.spawn> | undefined;
 try {
   for (const name of ['tokens', 'css', 'icons', 'motion', 'alula']) {
     const directory = resolve('packages', name);
-    const filename = (await $`bun pm pack --destination ${consumer} --quiet`.cwd(directory).text()).trim();
+    const filename = (await $`bun pm pack --gzip-level 9 --destination ${consumer} --quiet`.cwd(directory).text()).trim();
     const tarball = resolve(consumer, filename);
     tarballs.push(tarball);
     const contents = (await $`tar -tzf ${tarball}`.text()).trim().split('\n');
@@ -20,8 +22,12 @@ try {
     assert(contents.includes('package/dist/index.d.ts'));
     assert(contents.every(path => /^package\/(?:dist\/|LICENSE$|NOTICE$|package.json$)/.test(path)), contents.join('\n'));
     if (name === 'icons') assert(contents.includes('package/NOTICE'));
-    console.log(`${name}: ${(await stat(tarball)).size} B packed, ${contents.length} files`);
+    const size = (await stat(tarball)).size;
+    combinedBytes += size;
+    console.log(`${name}: ${size} B packed, ${contents.length} files`);
   }
+  console.log(`Combined tarballs: ${combinedBytes} B (proposed budget: ${proposedBudget} B, peer dependencies excluded)`);
+  if (combinedBytes > proposedBudget) console.warn('Combined tarballs exceed the proposed budget.');
   await Bun.write(resolve(consumer, 'package.json'), JSON.stringify({ private: true, type: 'module' }));
   await $`bun add lit@3.3.3 ${tarballs}`.cwd(consumer);
   await Bun.write(resolve(consumer, 'check.ts'), `

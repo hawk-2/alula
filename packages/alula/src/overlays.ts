@@ -53,6 +53,11 @@ export class AlMenu extends LitElement {
       translate: var(--_inline-shift, 0px) 0;
       padding: 4px; border-radius: 12px; background: var(--al-color-surface, white);
       border: 1px solid var(--al-color-outline, #777b89); box-shadow: 0 4px 16px #0002; }
+    [part=panel]:popover-open {
+      position: fixed; inset: auto; margin: 0; translate: none;
+      left: var(--_menu-left); top: var(--_menu-top);
+      min-inline-size: min(max(var(--_anchor-width), 10rem), calc(100vw - 16px));
+    }
     [part=panel][data-above] { inset-block-start: auto; inset-block-end: calc(100% + 4px); }
   `];
   open = false;
@@ -69,18 +74,24 @@ export class AlMenu extends LitElement {
     const anchor = this.getBoundingClientRect();
     const margin = 8;
     const gap = 4;
+    const below = viewport.clientHeight - anchor.bottom - gap - margin;
+    const above = anchor.top - gap - margin;
+    const topLayer = typeof panel.showPopover === 'function' && panel.matches(':popover-open');
+    panel.style.setProperty('--_anchor-width', `${anchor.width}px`);
     panel.style.removeProperty('--_inline-shift');
     panel.style.removeProperty('max-block-size');
     panel.removeAttribute('data-above');
-    const below = viewport.clientHeight - anchor.bottom - gap - margin;
-    const above = anchor.top - gap - margin;
     const flip = panel.getBoundingClientRect().height > below && above > below;
-    panel.toggleAttribute('data-above', flip);
-    const available = Math.max(0, flip ? above : below);
-    panel.style.maxBlockSize = `min(50vh, ${available}px)`;
+    panel.toggleAttribute('data-above', flip && !topLayer);
+    panel.style.maxBlockSize = `min(50vh, ${Math.max(0, flip ? above : below)}px)`;
     const rect = panel.getBoundingClientRect();
-    const left = Math.max(margin, Math.min(rect.left, viewport.clientWidth - margin - rect.width));
-    panel.style.setProperty('--_inline-shift', `${left - rect.left}px`);
+    const aligned = !topLayer ? rect.left :
+      getComputedStyle(this).direction === 'rtl' ? anchor.right - rect.width : anchor.left;
+    const left = Math.max(margin, Math.min(aligned, viewport.clientWidth - margin - rect.width));
+    if (topLayer) {
+      panel.style.setProperty('--_menu-left', `${left}px`);
+      panel.style.setProperty('--_menu-top', `${flip ? anchor.top - gap - rect.height : anchor.bottom + gap}px`);
+    } else panel.style.setProperty('--_inline-shift', `${left - rect.left}px`);
   };
   private configureTrigger() {
     this.trigger?.setAttribute('aria-haspopup', 'menu');
@@ -91,7 +102,7 @@ export class AlMenu extends LitElement {
     this.ownerDocument.addEventListener('pointerdown', this.outside, true);
     if (this.open) {
       this.startPositioning();
-      this.updateComplete.then(this.position);
+      this.requestUpdate();
     }
   }
   override disconnectedCallback() {
@@ -109,6 +120,12 @@ export class AlMenu extends LitElement {
   }
   protected override updated(changes: Map<string, unknown>) {
     this.configureTrigger();
+    const panel = this.panel;
+    if (panel && typeof panel.showPopover === 'function' && this.isConnected) {
+      const showing = panel.matches(':popover-open');
+      if (this.open && !showing) panel.showPopover();
+      if (!this.open && showing) panel.hidePopover();
+    }
     if (this.open) this.position();
     if (!changes.has('open')) return;
     if (this.open) {
@@ -154,7 +171,7 @@ export class AlMenu extends LitElement {
   }
   protected override render() {
     return html`<div @click=${this.onClick} @keydown=${this.onKey}><slot name="trigger" @slotchange=${this.configureTrigger}></slot>
-      <div part="panel" role="menu" tabindex="-1" aria-label=${this.label} ?hidden=${!this.open}><slot></slot></div></div>`;
+      <div part="panel" popover="manual" role="menu" tabindex="-1" aria-label=${this.label} ?hidden=${!this.open}><slot></slot></div></div>`;
   }
 }
 
@@ -268,6 +285,8 @@ export class AlDialog extends LitElement {
     header { font-size: 1.125rem; font-weight: 700; }
     [part=body] { margin-block: 12px; }
     footer { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    footer button { min-height: 40px; padding-inline: 16px; border: 1px solid transparent; border-radius: 12px;
+      background: var(--al-button-tonal-background, #e0e7ff); color: var(--al-button-tonal-foreground, #19274a); }
   `];
   open = false;
   modal = true;

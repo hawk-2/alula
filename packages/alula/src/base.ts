@@ -12,6 +12,38 @@ export const foundation = css`
   button { cursor: pointer; }
   :disabled { cursor: default; }
 `;
+const labelObservers = new WeakMap<Node, { observer: MutationObserver; listeners: Set<() => void> }>();
+
+function watchLabels(root: Node, listener: () => void) {
+  let entry = labelObservers.get(root);
+  if (!entry) {
+    const listeners = new Set<() => void>();
+    const observer = new MutationObserver(records => {
+      const mayAffectLabel = records.some(record => {
+        if (record.type === 'attributes') return true;
+        const target = record.target instanceof Element ? record.target : record.target.parentElement;
+        if (target?.closest('label,[id]')) return true;
+        return [...record.addedNodes, ...record.removedNodes].some(node =>
+          node instanceof Element && (node.matches('label,[id]') || !!node.querySelector('label,[id]')),
+        );
+      });
+      if (mayAffectLabel) for (const notify of listeners) notify();
+    });
+    observer.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['id', 'for'] });
+    entry = { observer, listeners };
+    labelObservers.set(root, entry);
+  }
+  const { observer, listeners } = entry;
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) {
+      observer.disconnect();
+      labelObservers.delete(root);
+    }
+  };
+}
+
 export class AlControl extends LitElement {
   static override shadowRootOptions: ShadowRootInit = { mode: 'open', delegatesFocus: true };
   static override properties = {
@@ -43,6 +75,8 @@ export class AlFormControl extends AlControl {
   };
   protected readonly internals = this.attachInternals();
   protected fieldsetDisabled = false;
+  private stopWatchingLabels?: () => void;
+  private previousLabel?: string;
   name = '';
   required = false;
   get form() { return this.internals.form; }
@@ -63,9 +97,19 @@ export class AlFormControl extends AlControl {
   override connectedCallback() {
     super.connectedCallback();
     this.addEventListener('click', this.onLabelClick);
+    this.previousLabel = this.formLabel;
+    this.stopWatchingLabels = watchLabels(this.getRootNode(), () => {
+      const label = this.formLabel;
+      if (label === this.previousLabel) return;
+      this.previousLabel = label;
+      this.requestUpdate();
+    });
+    this.requestUpdate();
   }
   override disconnectedCallback() {
     this.removeEventListener('click', this.onLabelClick);
+    this.stopWatchingLabels?.();
+    this.stopWatchingLabels = undefined;
     super.disconnectedCallback();
   }
   private onLabelClick = (event: Event) => {

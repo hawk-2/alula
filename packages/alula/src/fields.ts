@@ -98,7 +98,26 @@ export class AlTextField extends AlField {
     return html`<input part="control" type=${['text','email','password','url','tel','search','number'].includes(this.type) ? this.type : 'text'}
       .value=${live(this.value)} placeholder=${this.placeholder} ?disabled=${this.effectivelyDisabled}
       ?required=${this.required} ?readonly=${this.readOnly} aria-label=${ifDefined(this.accessibleName)}
-      aria-invalid=${this.invalid} aria-describedby=${this.description} @input=${this.onInput} @change=${this.onChange}>`;
+      aria-invalid=${this.invalid} aria-describedby=${this.description} @input=${this.onInput} @change=${this.onChange} @keydown=${this.submitOnEnter}>`;
+  }
+  private submitOnEnter(event: KeyboardEvent) {
+    if (event.key !== 'Enter' || event.isComposing || event.repeat || this.effectivelyDisabled) return;
+    const form = this.form;
+    if (!form) return;
+    queueMicrotask(() => {
+      if (event.defaultPrevented || this.form !== form || this.effectivelyDisabled) return;
+      const inputs = Array.from(form.elements);
+      const submitter = inputs.find(element => element.matches(
+        'button[type=submit], button:not([type]), input[type=submit], al-button[type=submit], al-icon-button[type=submit]',
+      ));
+      if (submitter instanceof HTMLElement) {
+        if (!submitter.matches(':disabled,[disabled]')) submitter.click();
+        return;
+      }
+      if (inputs.filter(element => element.matches(
+        'al-text-field, input:not([type]), input:is([type=text],[type=search],[type=url],[type=tel],[type=email],[type=password],[type=number],[type=date],[type=month],[type=week],[type=time],[type=datetime-local])',
+      )).length === 1) form.requestSubmit();
+    });
   }
   select() { (this.control as HTMLInputElement | null)?.select(); }
   setSelectionRange(start: number, end: number, direction?: 'forward' | 'backward' | 'none') {
