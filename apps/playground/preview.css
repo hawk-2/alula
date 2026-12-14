@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1220px; margin-inline: auto; padding: clamp(20px, 5vw, 64px); }
+.intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-block-end: 32px; }
+.brand { font: 700 1.5rem/1 var(--al-font-display); color: var(--al-color-primary); margin: 0 0 14px; }
+h1, h2, p { margin: 0; }
+.examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.examples al-card::part(body) { display: grid; gap: 16px; }
+.flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+[data-al-panel] { margin-block-start: 8px; }
+[data-icon] { display: inline-flex; }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+@media (max-width: 740px) { .examples { grid-template-columns: minmax(0, 1fr); } }

@@ -13,7 +13,7 @@ function deepActive(document: Document) {
  * @csspart control - Command button
  */
 export class AlMenuItem extends AlControl {
-  static override properties = { ...AlControl.properties, selected: { type: Boolean, reflect: true } };
+  static override properties = { ...AlControl.properties, selected: { type: Boolean, reflect: true }, checkable: { type: Boolean, reflect: true } };
   static override styles = [foundation, focus, css`
     :host { display: block; }
     button { width: 100%; min-height: 40px; text-align: start; color: inherit; border: 0; border-radius: 8px;
@@ -23,11 +23,18 @@ export class AlMenuItem extends AlControl {
     button:disabled { color: var(--al-color-on-disabled, #777b89); }
   `];
   selected = false;
+  checkable = false;
+  private toggle() {
+    if (this.checkable) {
+      this.selected = !this.selected;
+      this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    }
+  }
   protected override render() {
-    const checkable = this.hasAttribute('selected') || this.hasAttribute('checkable');
+    const checkable = this.selected || this.checkable;
     return html`<button part="control" type="button" tabindex="-1" role=${checkable ? 'menuitemcheckbox' : 'menuitem'}
       aria-checked=${ifDefined(checkable ? this.selected : undefined)} ?disabled=${this.disabled}
-      aria-label=${ifDefined(this.controlLabel)}><slot></slot></button>`;
+      aria-label=${ifDefined(this.controlLabel)} @click=${this.toggle}><slot></slot></button>`;
   }
 }
 
@@ -117,7 +124,7 @@ export class AlTooltip extends LitElement {
     :host { display: inline-block; position: relative; }
     [part=panel] { position: absolute; z-index: 6; inset-block-end: calc(100% + 4px); inset-inline-start: 0;
       width: max-content; max-width: min(18rem, 75vw); padding: 8px 12px; border-radius: 8px;
-      background: var(--al-color-on-surface, #141519); color: var(--al-color-surface, white); font-size: .75rem; }
+      background: var(--al-color-primary-container, #e0e7ff); color: var(--al-color-on-primary-container, #19274a); font-size: .75rem; }
     [part=panel]::after { content: ''; position: absolute; inset: 100% 0 auto; height: 4px; }
   `];
   content = '';
@@ -129,7 +136,11 @@ export class AlTooltip extends LitElement {
   private description?: HTMLElement;
   private static serial = 0;
   private escape = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && this.visible) { this.dismissed = true; this.syncVisible(); }
+    if (event.key === 'Escape' && this.visible) {
+      event.preventDefault();
+      this.dismissed = true;
+      this.syncVisible();
+    }
   };
   override connectedCallback() {
     super.connectedCallback();

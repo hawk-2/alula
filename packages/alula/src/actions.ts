@@ -35,6 +35,7 @@ export class AlButton extends AlFormControl {
   static override properties = {
     ...AlFormControl.properties,
     variant: { reflect: true }, density: { reflect: true }, type: { reflect: true }, value: {},
+    popup: { attribute: 'aria-haspopup' }, expanded: { attribute: 'aria-expanded' },
   };
   static override styles = [foundation, actionStyle, css`
     button {
@@ -55,6 +56,8 @@ export class AlButton extends AlFormControl {
   density?: 'compact' | 'standard' | 'comfortable';
   type: 'button' | 'submit' | 'reset' = 'button';
   value = '';
+  popup?: string;
+  expanded?: string;
   protected content() {
     return html`<slot name="leading"></slot><span part="label"><slot></slot></span><slot name="trailing"></slot>`;
   }
@@ -77,7 +80,8 @@ export class AlButton extends AlFormControl {
   }
   protected override render() {
     return html`<button part="control" type="button" ?disabled=${this.effectivelyDisabled}
-      aria-label=${ifDefined(this.formLabel)} @click=${this.activate}>${this.content()}</button>`;
+      aria-label=${ifDefined(this.formLabel)} aria-haspopup=${ifDefined(this.popup)}
+      aria-expanded=${ifDefined(this.expanded)} @click=${this.activate}>${this.content()}</button>`;
   }
 }
 

@@ -1,0 +1,153 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const fill = async (page: import('@playwright/test').Page, markup: string) => {
+  await page.goto('/fixture');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.locator('main').evaluate((main, html) => { main.innerHTML = html; }, markup);
+};
+
+test('nested themes, density and OS preferences are independent', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
+  await fill(page, `<section data-al-theme="dark" data-al-density="compact"><al-button>Dark compact</al-button>
+    <div data-al-theme="light"><al-button>Light compact</al-button>
+    <div data-al-theme="system" data-al-density="comfortable"><al-button>System comfortable</al-button></div></div></section>`);
+  const buttons = page.getByRole('button');
+  await expect(buttons.nth(0)).toHaveCSS('background-color', 'rgb(176, 194, 248)');
+  await expect(buttons.nth(1)).toHaveCSS('background-color', 'rgb(52, 75, 128)');
+  await expect(buttons.nth(1)).toHaveCSS('height', '32px');
+  await expect(buttons.nth(2)).toHaveCSS('height', '48px');
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await expect(buttons.nth(2)).toHaveCSS('background-color', 'rgb(176, 194, 248)');
+  await expect(buttons.nth(2)).toHaveCSS('transition-duration', '0s');
+});
+
+test('form validation, label activation, submission, reset and change counts', async ({ page }) => {
+  await fill(page, `<form id="f">
+    <label for="field">Team name</label><al-text-field name="team" id="field" required></al-text-field>
+    <al-checkbox name="approval" value="yes">Approved</al-checkbox>
+    <al-select name="level" label="Access"><option value="team">Team</option><option value="public">Public</option></al-select>
+    <al-button type="submit" name="action" value="save">Save</al-button><al-button type="reset">Reset</al-button>
+    </form><output></output>`);
+  await page.locator('form').evaluate((form: HTMLFormElement) => {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      document.querySelector('output')!.textContent = JSON.stringify([...new FormData(form, event.submitter)]);
+    });
+    form.addEventListener('change', () => form.dataset.changes = String(Number(form.dataset.changes ?? 0) + 1));
+  });
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('output')).toBeEmpty();
+  await page.locator('label[for=field]').click();
+  const field = page.getByRole('textbox', { name: 'Team name' });
+  await expect(field).toBeFocused();
+  await field.fill('Alula');
+  await page.getByRole('checkbox', { name: 'Approved' }).press('Space');
+  await page.getByRole('combobox', { name: 'Access' }).selectOption('public');
+  await expect(page.locator('form')).toHaveAttribute('data-changes', '3');
+  await page.getByRole('button', { name: 'Save' }).press('Enter');
+  await expect(page.locator('output')).toHaveText('[["team","Alula"],["approval","yes"],["level","public"],["action","save"]]');
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(field).toHaveValue('');
+  await expect(page.getByRole('checkbox')).not.toBeChecked();
+  await expect(page.getByRole('combobox')).toHaveValue('team');
+  await expect(page.locator('form')).toHaveAttribute('data-changes', '3');
+});
+
+test('mixed, disabled and invalid states keep independent semantics', async ({ page }) => {
+  await fill(page, `<al-checkbox disabled checked>Mixed checklist</al-checkbox>
+    <al-chip disabled selected>Active filter</al-chip>
+    <al-text-field label="Email" invalid value="wrong"><span slot="error">Check the address.</span></al-text-field>`);
+  await page.locator('al-checkbox').evaluate(element => { element.indeterminate = true; });
+  const checkbox = page.getByRole('checkbox');
+  await expect(checkbox).toBeDisabled();
+  await expect(checkbox).toBeChecked({ indeterminate: true });
+  const chip = page.getByRole('button');
+  await expect(chip).toBeDisabled();
+  await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  const field = page.getByRole('textbox');
+  await field.focus();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await expect(field).toHaveAccessibleDescription('Check the address.');
+});
+
+test('exclusive groups and tabs navigate with keyboard', async ({ page }) => {
+  await fill(page, `<al-segment-group aria-label="Time" value="day" dir="rtl">
+    <al-segment value="day">Day</al-segment><al-segment disabled value="week">Week</al-segment><al-segment value="month">Month</al-segment></al-segment-group>
+    <form><al-radio-group name="plan" aria-label="Plan" required>
+      <al-radio value="free" checked>Free</al-radio><al-radio value="pro">Pro</al-radio></al-radio-group></form>
+    <al-tabs aria-label="Details"><al-tab slot="tabs" value="notes">Notes</al-tab><al-tab slot="tabs" value="files">Files</al-tab>
+    <div data-al-panel="notes">Notes panel</div><div data-al-panel="files">Files panel</div></al-tabs>`);
+  await page.getByRole('radio', { name: 'Day' }).press('ArrowLeft');
+  await expect(page.getByRole('radio', { name: 'Month' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Month' })).toBeFocused();
+  await page.getByRole('radio', { name: 'Free' }).press('ArrowDown');
+  await expect(page.getByRole('radio', { name: 'Pro' })).toBeChecked();
+  expect(await page.locator('form').evaluate(form => new FormData(form).get('plan'))).toBe('pro');
+  await page.getByRole('tab', { name: 'Notes' }).press('End');
+  await expect(page.getByRole('tab', { name: 'Files' })).toBeFocused();
+  await expect(page.getByRole('tabpanel', { name: 'Files' })).toBeVisible();
+  await expect(page.getByRole('tabpanel', { name: 'Notes' })).toHaveCount(0);
+});
+
+test('nested menu, tooltip and modal dialog dismiss and restore focus', async ({ page }) => {
+  await fill(page, `<button id="launch">Launch</button><al-dialog>
+    <span slot="title">Review changes</span>
+    <al-menu><button slot="trigger">Commands</button><al-menu-item>First command</al-menu-item><al-menu-item disabled>Unavailable</al-menu-item><al-menu-item>Last command</al-menu-item></al-menu>
+    <al-tooltip content="Open help"><button>Help</button></al-tooltip></al-dialog>`);
+  await page.locator('#launch').evaluate(button => button.addEventListener('click', () => document.querySelector('al-dialog')!.showModal()));
+  await page.getByRole('button', { name: 'Launch' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Review changes' });
+  await expect(dialog).toBeVisible();
+  await page.getByRole('button', { name: 'Commands' }).press('ArrowDown');
+  await expect(page.getByRole('menuitem', { name: 'First command' })).toBeFocused();
+  await page.getByRole('menuitem', { name: 'First command' }).press('ArrowDown');
+  await expect(page.getByRole('menuitem', { name: 'Last command' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Commands' })).toBeFocused();
+  const help = page.getByRole('button', { name: 'Help' });
+  await help.focus();
+  await expect(help).toHaveAccessibleDescription('Open help');
+  await expect(page.getByRole('tooltip')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Launch' })).toBeFocused();
+});
+
+for (const theme of ['light', 'dark']) {
+  test(`axe and layout on the ${theme} preview`, async ({ page }) => {
+    await page.goto(`/?theme=${theme}`);
+    await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(results.violations.map(violation => [violation.id, violation.nodes.map(node => node.target)])).toEqual([]);
+    await page.setViewportSize({ width: 320, height: 750 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+}
+
+test('native range keyboard, quiet property changes and forced colors', async ({ page, browserName }) => {
+  await fill(page, `<al-slider label="Level" min="0" max="100" step="5" value="50"></al-slider>
+    <al-button variant="outline">Apply</al-button>`);
+  const slider = page.getByRole('slider', { name: 'Level' });
+  await slider.press('End');
+  await expect(slider).toHaveValue('100');
+  await slider.press('ArrowLeft');
+  await expect(slider).toHaveValue('95');
+  await page.locator('al-slider').evaluate(slider => {
+    slider.addEventListener('change', () => slider.dataset.changed = 'true');
+    slider.value = '52';
+  });
+  await expect(slider).toHaveValue('50');
+  await expect(page.locator('al-slider')).not.toHaveAttribute('data-changed');
+  if (browserName === 'chromium') {
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.getByRole('button', { name: 'Apply' }).press('Tab');
+    await slider.focus();
+    await expect(slider).toHaveCSS('outline-style', 'solid');
+  }
+});

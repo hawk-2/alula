@@ -13,8 +13,10 @@
     "check": "tsc --noEmit -p tsconfig.json && bun scripts/tokens.ts --check",
     "test": "bun test tests/unit && playwright test",
     "dev": "bun apps/playground/server.ts",
-    "storybook": "bun --cwd apps/storybook run dev",
-    "build:storybook": "bun --cwd apps/storybook run build"
+    "storybook": "bun run --cwd apps/storybook dev",
+    "build:storybook": "bun run --cwd apps/storybook build",
+    "test:pack": "bun scripts/pack-smoke.ts",
+    "lint": "git diff --check && node --check apps/playground/preview.js && node --check apps/storybook/alula.stories.js"
   },
   "devDependencies": {
     "typescript": "7.0.2",

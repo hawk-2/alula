@@ -37,7 +37,7 @@ class AlField extends AlFormControl {
   density?: 'compact' | 'standard' | 'comfortable';
   invalid = false;
   readOnly = false;
-  private initialValue?: string;
+  protected initialValue?: string;
   private customError = '';
   protected override get control() { return super.control as NativeField | null; }
   protected get description() { return this.invalid ? 'hint error' : 'hint'; }
@@ -143,7 +143,10 @@ export class AlSelect extends AlField {
       const options = this.options.flatMap(node => node.localName === 'option' ? [node as HTMLOptionElement] :
         Array.from(node.querySelectorAll('option')));
       const initial = options.find(option => option.defaultSelected) ?? options[0];
-      if (!this.hasAttribute('value') && this.value === '') this.value = initial?.value ?? '';
+      if (!this.hasAttribute('value') && this.value === '') {
+        this.value = initial?.value ?? '';
+        this.initialValue = this.value;
+      }
       this.initialized = true;
     }
     this.requestUpdate();

@@ -178,16 +178,22 @@ export class AlRadioGroup extends AlFormControl {
 export class AlTab extends AlControl {
   static override properties = { ...AlControl.properties, value: {}, selected: { type: Boolean, reflect: true } };
   static override styles = [foundation, actionStyle, selectionStyle, focus, css`
-    button { flex-direction: column; min-block-size: 44px; gap: 4px; --_background: transparent; }
+    :host { display: inline-block; cursor: pointer; border-radius: 12px; }
+    [part=control] { display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-block-size: 44px; gap: 4px; padding: 4px 12px; border-radius: inherit; font-weight: 500; }
+    :host([selected]) [part=control] { background: var(--al-color-selected, #e0e7ff); color: var(--al-color-on-selected, #19274a); }
+    :host(:hover:not([disabled]):not([selected])) [part=control] { background: var(--al-color-surface-raised, #d9dce5); }
+    :host([disabled]) [part=control] { color: var(--al-color-on-disabled, #777b89); background: var(--al-color-disabled-container, #d9dce5); }
     :host([selected]) [part=indicator] { background: var(--al-color-primary, #344b80); }
     [part=indicator] { inline-size: 32px; block-size: 3px; border-radius: 999px; }
   `];
   value = '';
   selected = false;
   protected override render() {
-    return html`<button type="button" part="control" tabindex="-1" aria-hidden="true" ?disabled=${this.disabled}>
-      <slot></slot><span part="indicator"></span></button>`;
+    return html`<span part="control">
+      <slot></slot><span part="indicator"></span></span>`;
   }
+  override click() { if (!this.disabled) HTMLElement.prototype.click.call(this); }
   override focus(options?: FocusOptions) { HTMLElement.prototype.focus.call(this, options); }
   static override shadowRootOptions: ShadowRootInit = { mode: 'open' };
 }

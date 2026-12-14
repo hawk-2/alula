@@ -6,6 +6,14 @@ An adaptive, expressive design language for the Hawk² ecosystem.
 
 Alula is an open-source design system built on native web standards. It provides a unified visual language, framework-independent design tokens, accessible Web Components, and expressive motion primitives for building coherent, performant interfaces.
 
+## Component preview
+
+Captured from the running Alula preview in Chromium.
+
+| Light | Dark |
+| --- | --- |
+| ![The Alula component preview in light mode, showing buttons, forms, feedback, tabs, and a native table](docs/images/alula-light.png) | ![The same Alula component preview in dark mode](docs/images/alula-dark.png) |
+
 ## Philosophy
 
 Alula is built around five core principles:
@@ -64,7 +72,7 @@ The following illustrates the intended component API:
     Get started
   </al-button>
 
-  <al-button variant="outlined">
+  <al-button variant="outline">
     Learn more
   </al-button>
 </al-card>
@@ -118,17 +126,21 @@ Alula is developed using TypeScript, Lit, and Bun.
 ```sh
 git clone https://github.com/hawk-2/Alula.git
 cd Alula
-bun install
+bun install --frozen-lockfile
+bun run build
+bun run dev
 ```
+
+Open `http://127.0.0.1:4173` for the vanilla HTML preview. Run `bun run storybook` for the component stories.
 
 ### Technology
 
 - **Lit** — lightweight Web Components.
 - **TypeScript** — type-safe component APIs.
 - **Bun** — package management and development tooling.
-- **Vite** — development and build tooling.
+- **TypeScript** — unbundled JavaScript and declarations.
 - **Style Dictionary** — design token transformation.
-- **Storybook** — component development and documentation.
+- **Storybook** — component development and documentation, with its own Vite dependency.
 - **Playwright** — browser-based component testing.
 - **Figma** — visual design and component specifications.
 
@@ -150,9 +162,7 @@ Learn more about Hawk² at [hawk-2.github.io/docs](https://hawk-2.github.io/docs
 
 ## Project status
 
-Alula is currently in early development.
-
-The visual identity, design tokens, component APIs, and package structure are subject to change. Examples in this document describe the intended architecture and may not yet reflect implemented functionality.
+Alula is at `1.0.0-rc.1` on `main`. The candidate APIs are open for review. See the [release review](docs/release-review.md) for verification and open gates.
 
 ## Contributing
 

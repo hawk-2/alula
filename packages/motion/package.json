@@ -14,8 +14,5 @@
       "import": "./dist/index.js"
     }
   },
-  "sideEffects": false,
-  "dependencies": {
-    "@hawk2/alula-tokens": "1.0.0-rc.1"
-  }
+  "sideEffects": false
 }

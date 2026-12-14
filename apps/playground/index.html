@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-al-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alula component preview</title>
+<link rel="stylesheet" href="/modules/alula-css/styles.css">
+<link rel="stylesheet" href="/preview.css">
+<!-- importmap -->
+<script type="module" src="/preview.js"></script>
+</head>
+<body class="al-surface">
+<main>
+  <header class="intro">
+    <div><p class="brand">alula.</p><h1 class="al-type-display">Designed to feel natural.</h1></div>
+    <al-segment-group aria-label="Theme" value="light">
+      <al-segment value="light">Light</al-segment><al-segment value="dark">Dark</al-segment><al-segment value="system">System</al-segment>
+    </al-segment-group>
+  </header>
+  <div class="examples">
+    <al-card>
+      <h2 slot="heading">Actions</h2>
+      <div class="flow">
+        <al-button>Continue</al-button><al-button variant="tonal">Save draft</al-button><al-button variant="outline">Cancel</al-button>
+        <al-icon-button aria-label="Add item"><span data-icon="plus"></span></al-icon-button>
+      </div>
+      <al-divider></al-divider>
+      <al-segment-group aria-label="View" value="week">
+        <al-segment value="day">Day</al-segment><al-segment value="week">Week</al-segment><al-segment value="month">Month</al-segment>
+      </al-segment-group>
+    </al-card>
+    <al-card>
+      <h2 slot="heading">Feedback</h2>
+      <al-alert tone="success"><span slot="title">Changes saved</span>Your workspace is up to date.</al-alert>
+      <al-progress label="Setup progress" value="75"></al-progress>
+      <div class="flow"><al-badge>In review</al-badge><al-badge tone="neutral">Draft</al-badge><al-badge tone="error">Needs attention</al-badge></div>
+    </al-card>
+    <al-card>
+      <h2 slot="heading">Forms</h2>
+      <al-text-field label="Workspace name" value="Design studio"><span slot="hint">Shown to all workspace members.</span></al-text-field>
+      <al-select label="Access level"><option value="team">Team only</option><option value="public">Public</option></al-select>
+      <div class="flow"><al-checkbox checked>Send a summary</al-checkbox><al-switch checked>Notifications</al-switch></div>
+      <al-slider label="Volume" value="65"></al-slider>
+    </al-card>
+    <al-card>
+      <h2 slot="heading">Navigation and surfaces</h2>
+      <al-tabs aria-label="Workspace pages" value="overview">
+        <al-tab slot="tabs" value="overview">Overview</al-tab><al-tab slot="tabs" value="activity">Activity</al-tab>
+        <div data-al-panel="overview">
+          <table class="al-table">
+            <caption class="sr-only">Workspace projects</caption>
+            <thead><tr><th scope="col">Project</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr data-selected><td>Design system</td><td><al-badge tone="success">Ready</al-badge></td></tr>
+            <tr><td>Workspace icons</td><td><al-badge tone="neutral">Draft</al-badge></td></tr></tbody>
+          </table>
+        </div>
+        <p data-al-panel="activity">Recent changes appear here.</p>
+      </al-tabs>
+      <div class="flow">
+        <al-chip selected>Assigned to me</al-chip><al-avatar initials="AL"></al-avatar>
+        <al-button id="show-dialog" variant="tonal">Open dialog</al-button>
+      </div>
+      <al-dialog id="dialog"><span slot="title">Workspace settings</span><p>Manage your workspace preferences.</p></al-dialog>
+    </al-card>
+  </div>
+</main>
+</body></html>

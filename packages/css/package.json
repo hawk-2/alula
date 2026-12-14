@@ -15,8 +15,5 @@
     },
     "./styles.css": "./dist/styles.css"
   },
-  "sideEffects": false,
-  "dependencies": {
-    "@hawk2/alula-tokens": "1.0.0-rc.1"
-  }
+  "sideEffects": false
 }
