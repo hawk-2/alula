@@ -1,0 +1,112 @@
+{
+  "color": {
+    "primary": {
+      "$type": "color",
+      "$value": "{primary.3}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{primary.0}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{secondary.3}"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "{secondary.0}"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{tertiary.3}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{neutral.0}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{neutral.1}"
+    },
+    "surface-raised": {
+      "$type": "color",
+      "$value": "{neutral.2}"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "{neutral.4}"
+    },
+    "outline": {
+      "$type": "color",
+      "$value": "{neutral.3}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{error.3}"
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{primary.4}"
+    },
+    "primary-pressed": {
+      "$type": "color",
+      "$value": "{primary.pressed-dark}"
+    },
+    "primary-container": {
+      "$type": "color",
+      "$value": "{primary.0}"
+    },
+    "on-primary-container": {
+      "$type": "color",
+      "$value": "{primary.4}"
+    },
+    "secondary-container": {
+      "$type": "color",
+      "$value": "{secondary.0}"
+    },
+    "on-secondary-container": {
+      "$type": "color",
+      "$value": "{secondary.4}"
+    },
+    "tertiary-container": {
+      "$type": "color",
+      "$value": "{tertiary.0}"
+    },
+    "on-tertiary-container": {
+      "$type": "color",
+      "$value": "{tertiary.4}"
+    },
+    "error-container": {
+      "$type": "color",
+      "$value": "{error.0}"
+    },
+    "on-error-container": {
+      "$type": "color",
+      "$value": "{error.4}"
+    },
+    "on-surface-muted": {
+      "$type": "color",
+      "$value": "{neutral.4}"
+    },
+    "disabled-container": {
+      "$type": "color",
+      "$value": "{neutral.2}"
+    },
+    "on-disabled": {
+      "$type": "color",
+      "$value": "{neutral.3}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{primary.3}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{primary.0}"
+    },
+    "on-selected": {
+      "$type": "color",
+      "$value": "{primary.4}"
+    }
+  }
+}

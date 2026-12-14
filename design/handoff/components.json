@@ -1,0 +1,563 @@
+{
+  "fileKey": "3nBk7rb73qcjyCW9QsoW4F",
+  "source": "Inspected Alula 1 Figma component sets",
+  "status": "Implementation candidate; API names are proposed, not yet released",
+  "setCount": 27,
+  "variantCount": 233,
+  "sets": [
+    {
+      "page": "05 Actions",
+      "figmaName": "Button / Filled",
+      "nodeId": "4:70",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=4-70",
+      "proposedImplementation": "al-button",
+      "axes": {
+        "Density": [
+          "Compact",
+          "Standard",
+          "Comfortable"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 15,
+      "note": "variant=filled"
+    },
+    {
+      "page": "05 Actions",
+      "figmaName": "Button / Tonal",
+      "nodeId": "4:101",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=4-101",
+      "proposedImplementation": "al-button",
+      "axes": {
+        "Density": [
+          "Compact",
+          "Standard",
+          "Comfortable"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 15,
+      "note": "variant=tonal"
+    },
+    {
+      "page": "05 Actions",
+      "figmaName": "Button / Outline",
+      "nodeId": "4:132",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=4-132",
+      "proposedImplementation": "al-button",
+      "axes": {
+        "Density": [
+          "Compact",
+          "Standard",
+          "Comfortable"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 15,
+      "note": "variant=outline"
+    },
+    {
+      "page": "05 Actions",
+      "figmaName": "Icon button / Tonal",
+      "nodeId": "15:77",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=15-77",
+      "proposedImplementation": "al-icon-button",
+      "axes": {
+        "Density": [
+          "Compact",
+          "Standard",
+          "Comfortable"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 15,
+      "note": "Swappable Lucide icon; required accessible name."
+    },
+    {
+      "page": "05 Actions",
+      "figmaName": "Connected action / Segment",
+      "nodeId": "15:142",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=15-142",
+      "proposedImplementation": "al-segment",
+      "axes": {
+        "Position": [
+          "Start",
+          "Middle",
+          "End"
+        ],
+        "Selected": [
+          "Off",
+          "On"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 30,
+      "note": "Compose with al-segment-group; derive position from order and direction."
+    },
+    {
+      "page": "06 Inputs & Selection",
+      "figmaName": "Text field",
+      "nodeId": "5:77",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=5-77",
+      "proposedImplementation": "al-text-field",
+      "axes": {
+        "Density": [
+          "Compact",
+          "Standard",
+          "Comfortable"
+        ],
+        "State": [
+          "Empty",
+          "Filled",
+          "Focused",
+          "Error",
+          "Disabled"
+        ]
+      },
+      "variantCount": 15,
+      "note": "Native input; independent value, error, focus, disabled."
+    },
+    {
+      "page": "06 Inputs & Selection",
+      "figmaName": "Checkbox",
+      "nodeId": "5:99",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=5-99",
+      "proposedImplementation": "al-checkbox",
+      "axes": {
+        "Selected": [
+          "Off",
+          "On",
+          "Mixed"
+        ],
+        "State": [
+          "Default",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 9,
+      "note": "Native checkbox semantics, including indeterminate."
+    },
+    {
+      "page": "06 Inputs & Selection",
+      "figmaName": "Radio",
+      "nodeId": "5:121",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=5-121",
+      "proposedImplementation": "al-radio",
+      "axes": {
+        "Selected": [
+          "Off",
+          "On"
+        ],
+        "State": [
+          "Default",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 6,
+      "note": "Compose with al-radio-group."
+    },
+    {
+      "page": "06 Inputs & Selection",
+      "figmaName": "Switch",
+      "nodeId": "5:146",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=5-146",
+      "proposedImplementation": "al-switch",
+      "axes": {
+        "Selected": [
+          "Off",
+          "On"
+        ],
+        "State": [
+          "Default",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 6,
+      "note": "Binary switch; no mixed state."
+    },
+    {
+      "page": "06 Inputs & Selection",
+      "figmaName": "Select",
+      "nodeId": "16:82",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=16-82",
+      "proposedImplementation": "al-select",
+      "axes": {
+        "Density": [
+          "Standard",
+          "Comfortable"
+        ],
+        "State": [
+          "Empty",
+          "Filled",
+          "Focused",
+          "Error",
+          "Disabled"
+        ]
+      },
+      "variantCount": 10,
+      "note": "Prefer native select; support options and form participation."
+    },
+    {
+      "page": "06 Inputs & Selection",
+      "figmaName": "Textarea",
+      "nodeId": "16:133",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=16-133",
+      "proposedImplementation": "al-textarea",
+      "axes": {
+        "Density": [
+          "Standard",
+          "Comfortable"
+        ],
+        "State": [
+          "Empty",
+          "Filled",
+          "Focused",
+          "Error",
+          "Disabled"
+        ]
+      },
+      "variantCount": 10,
+      "note": "Native textarea; allow fluid width and text wrapping."
+    },
+    {
+      "page": "06 Inputs & Selection",
+      "figmaName": "Slider",
+      "nodeId": "16:221",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=16-221",
+      "proposedImplementation": "al-slider",
+      "axes": {
+        "Value": [
+          "0",
+          "25",
+          "50",
+          "75",
+          "100"
+        ],
+        "State": [
+          "Default",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 15,
+      "note": "Continuous or stepped runtime value; Figma values are samples."
+    },
+    {
+      "page": "07 Navigation",
+      "figmaName": "Tab",
+      "nodeId": "7:26",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-26",
+      "proposedImplementation": "al-tab",
+      "axes": {
+        "Selected": [
+          "Off",
+          "On"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 8,
+      "note": "Compose with al-tabs and tab panels."
+    },
+    {
+      "page": "07 Navigation",
+      "figmaName": "Navigation item",
+      "nodeId": "7:43",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-43",
+      "proposedImplementation": "al-nav-item",
+      "axes": {
+        "Selected": [
+          "Off",
+          "On"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 8,
+      "note": "Navigation anchor with aria-current as appropriate."
+    },
+    {
+      "page": "07 Navigation",
+      "figmaName": "Segment",
+      "nodeId": "7:60",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-60",
+      "proposedImplementation": "al-segment",
+      "axes": {
+        "Selected": [
+          "Off",
+          "On"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 8,
+      "note": "Standalone visual alternative; not a second runtime component."
+    },
+    {
+      "page": "08 Surfaces & Layout",
+      "figmaName": "Card",
+      "nodeId": "7:74",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-74",
+      "proposedImplementation": "al-card",
+      "axes": {
+        "Emphasis": [
+          "Flat",
+          "Raised",
+          "Outlined"
+        ]
+      },
+      "variantCount": 3,
+      "note": "Noninteractive container by default."
+    },
+    {
+      "page": "08 Surfaces & Layout",
+      "figmaName": "Accordion",
+      "nodeId": "7:84",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-84",
+      "proposedImplementation": "al-accordion",
+      "axes": {
+        "Expanded": [
+          "Off",
+          "On"
+        ]
+      },
+      "variantCount": 2,
+      "note": "Native details/summary or equivalent disclosure behavior."
+    },
+    {
+      "page": "08 Surfaces & Layout",
+      "figmaName": "Divider",
+      "nodeId": "7:87",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-87",
+      "proposedImplementation": "al-divider",
+      "axes": {
+        "Orientation": [
+          "Horizontal",
+          "Vertical"
+        ]
+      },
+      "variantCount": 2,
+      "note": "Decorative or semantic separator."
+    },
+    {
+      "page": "09 Feedback",
+      "figmaName": "Alert",
+      "nodeId": "7:104",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-104",
+      "proposedImplementation": "al-alert",
+      "axes": {
+        "Tone": [
+          "Info",
+          "Success",
+          "Neutral",
+          "Error"
+        ]
+      },
+      "variantCount": 4,
+      "note": "Appropriate live region only for dynamically announced feedback."
+    },
+    {
+      "page": "09 Feedback",
+      "figmaName": "Badge",
+      "nodeId": "7:113",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-113",
+      "proposedImplementation": "al-badge",
+      "axes": {
+        "Tone": [
+          "Info",
+          "Success",
+          "Neutral",
+          "Error"
+        ]
+      },
+      "variantCount": 4,
+      "note": "Static text/status; avoid automatic live region."
+    },
+    {
+      "page": "09 Feedback",
+      "figmaName": "Progress / Linear",
+      "nodeId": "7:133",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=7-133",
+      "proposedImplementation": "al-progress",
+      "axes": {
+        "Value": [
+          "0",
+          "25",
+          "50",
+          "75",
+          "100"
+        ]
+      },
+      "variantCount": 5,
+      "note": "Native progress semantics; support range and indeterminate where required."
+    },
+    {
+      "page": "10 Overlays",
+      "figmaName": "Menu item",
+      "nodeId": "8:16",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=8-16",
+      "proposedImplementation": "al-menu-item",
+      "axes": {
+        "State": [
+          "Default",
+          "Hover",
+          "Focused",
+          "Selected",
+          "Disabled"
+        ]
+      },
+      "variantCount": 5,
+      "note": "Compose with al-menu; keyboard navigation and focus restoration."
+    },
+    {
+      "page": "10 Overlays",
+      "figmaName": "Tooltip",
+      "nodeId": "8:22",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=8-22",
+      "proposedImplementation": "al-tooltip",
+      "axes": {
+        "Content": [
+          "Short",
+          "Extended"
+        ]
+      },
+      "variantCount": 2,
+      "note": "Supplementary text; not substitute for accessible name."
+    },
+    {
+      "page": "10 Overlays",
+      "figmaName": "Dialog",
+      "nodeId": "8:37",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=8-37",
+      "proposedImplementation": "al-dialog",
+      "axes": {
+        "Purpose": [
+          "Confirmation",
+          "Information"
+        ]
+      },
+      "variantCount": 2,
+      "note": "Native dialog where practical; explicit confirmation and dismissal."
+    },
+    {
+      "page": "11 Data Display",
+      "figmaName": "Chip / Filter",
+      "nodeId": "8:54",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=8-54",
+      "proposedImplementation": "al-chip",
+      "axes": {
+        "Selected": [
+          "Off",
+          "On"
+        ],
+        "State": [
+          "Default",
+          "Focused",
+          "Disabled"
+        ]
+      },
+      "variantCount": 6,
+      "note": "Selectable filter chip with button semantics."
+    },
+    {
+      "page": "11 Data Display",
+      "figmaName": "Avatar / Initials",
+      "nodeId": "8:63",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=8-63",
+      "proposedImplementation": "al-avatar",
+      "axes": {
+        "Size": [
+          "24",
+          "32",
+          "40",
+          "48"
+        ]
+      },
+      "variantCount": 4,
+      "note": "Initials fallback; optional image is an implementation proposal."
+    },
+    {
+      "page": "11 Data Display",
+      "figmaName": "Table row",
+      "nodeId": "8:127",
+      "url": "https://www.figma.com/design/3nBk7rb73qcjyCW9QsoW4F?node-id=8-127",
+      "proposedImplementation": "native table + tr",
+      "axes": {
+        "Density": [
+          "Compact",
+          "Standard",
+          "Comfortable"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Selected"
+        ]
+      },
+      "variantCount": 9,
+      "note": "CSS pattern; retain valid native table markup."
+    }
+  ],
+  "supportingCompositions": {
+    "al-segment-group": "15:142",
+    "al-radio-group": "5:121",
+    "al-tabs": "7:26",
+    "al-menu": "8:16"
+  },
+  "iconLibrary": {
+    "nodeId": "11:2",
+    "count": 32,
+    "source": "Official Lucide vectors; import from upstream in code, preserve license."
+  },
+  "showcase": {
+    "light": "12:2",
+    "dark": "12:108"
+  },
+  "patterns": "11:220",
+  "handoff": "21:3"
+}

@@ -1,0 +1,1086 @@
+{
+  "source": "Figma Alula 1 — Design System",
+  "fileKey": "3nBk7rb73qcjyCW9QsoW4F",
+  "handoffNodeId": "21:3",
+  "note": "Transcribed from inspected Figma variable values and aliases. sRGB colors represented as original hex; not a finalized OKLCH generation algorithm. CSS names follow the normalized convention. Motion reduced easing is linear. DTCG files derived from this snapshot.",
+  "variableCount": 113,
+  "variables": [
+    {
+      "path": "primary/0",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-primary-0",
+      "values": {
+        "Mode 1": "#19274a"
+      }
+    },
+    {
+      "path": "primary/1",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-primary-1",
+      "values": {
+        "Mode 1": "#344b80"
+      }
+    },
+    {
+      "path": "primary/2",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-primary-2",
+      "values": {
+        "Mode 1": "#627cb8"
+      }
+    },
+    {
+      "path": "primary/3",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-primary-3",
+      "values": {
+        "Mode 1": "#b0c2f8"
+      }
+    },
+    {
+      "path": "primary/4",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-primary-4",
+      "values": {
+        "Mode 1": "#e0e7ff"
+      }
+    },
+    {
+      "path": "secondary/0",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-secondary-0",
+      "values": {
+        "Mode 1": "#29243a"
+      }
+    },
+    {
+      "path": "secondary/1",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-secondary-1",
+      "values": {
+        "Mode 1": "#514963"
+      }
+    },
+    {
+      "path": "secondary/2",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-secondary-2",
+      "values": {
+        "Mode 1": "#827894"
+      }
+    },
+    {
+      "path": "secondary/3",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-secondary-3",
+      "values": {
+        "Mode 1": "#c4bbd5"
+      }
+    },
+    {
+      "path": "secondary/4",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-secondary-4",
+      "values": {
+        "Mode 1": "#e8e0f4"
+      }
+    },
+    {
+      "path": "tertiary/0",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-tertiary-0",
+      "values": {
+        "Mode 1": "#153d35"
+      }
+    },
+    {
+      "path": "tertiary/1",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-tertiary-1",
+      "values": {
+        "Mode 1": "#32675b"
+      }
+    },
+    {
+      "path": "tertiary/2",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-tertiary-2",
+      "values": {
+        "Mode 1": "#62a495"
+      }
+    },
+    {
+      "path": "tertiary/3",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-tertiary-3",
+      "values": {
+        "Mode 1": "#94d6c6"
+      }
+    },
+    {
+      "path": "tertiary/4",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-tertiary-4",
+      "values": {
+        "Mode 1": "#c9f4e9"
+      }
+    },
+    {
+      "path": "neutral/0",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-neutral-0",
+      "values": {
+        "Mode 1": "#141519"
+      }
+    },
+    {
+      "path": "neutral/1",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-neutral-1",
+      "values": {
+        "Mode 1": "#1b1e26"
+      }
+    },
+    {
+      "path": "neutral/2",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-neutral-2",
+      "values": {
+        "Mode 1": "#292c37"
+      }
+    },
+    {
+      "path": "neutral/3",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-neutral-3",
+      "values": {
+        "Mode 1": "#777b89"
+      }
+    },
+    {
+      "path": "neutral/4",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-neutral-4",
+      "values": {
+        "Mode 1": "#ededf5"
+      }
+    },
+    {
+      "path": "neutral/5",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-neutral-5",
+      "values": {
+        "Mode 1": "#ffffff"
+      }
+    },
+    {
+      "path": "neutral/6",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-neutral-6",
+      "values": {
+        "Mode 1": "#f5f6fa"
+      }
+    },
+    {
+      "path": "neutral/7",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-neutral-7",
+      "values": {
+        "Mode 1": "#d9dce5"
+      }
+    },
+    {
+      "path": "error/0",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-error-0",
+      "values": {
+        "Mode 1": "#421c23"
+      }
+    },
+    {
+      "path": "error/1",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-error-1",
+      "values": {
+        "Mode 1": "#79353e"
+      }
+    },
+    {
+      "path": "error/2",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-error-2",
+      "values": {
+        "Mode 1": "#b85d67"
+      }
+    },
+    {
+      "path": "error/3",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-error-3",
+      "values": {
+        "Mode 1": "#f2a8af"
+      }
+    },
+    {
+      "path": "error/4",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-error-4",
+      "values": {
+        "Mode 1": "#ffdee1"
+      }
+    },
+    {
+      "path": "primary/pressed-light",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-primary-pressed-light",
+      "values": {
+        "Mode 1": "#283a67"
+      }
+    },
+    {
+      "path": "primary/pressed-dark",
+      "collection": "Primitives",
+      "type": "color",
+      "css": "--al-primary-pressed-dark",
+      "values": {
+        "Mode 1": "#94a8e2"
+      }
+    },
+    {
+      "path": "color/primary",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-primary",
+      "aliases": {
+        "Light": "primary/1",
+        "Dark": "primary/3"
+      }
+    },
+    {
+      "path": "color/on-primary",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-primary",
+      "aliases": {
+        "Light": "neutral/5",
+        "Dark": "primary/0"
+      }
+    },
+    {
+      "path": "color/secondary",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-secondary",
+      "aliases": {
+        "Light": "secondary/1",
+        "Dark": "secondary/3"
+      }
+    },
+    {
+      "path": "color/on-secondary",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-secondary",
+      "aliases": {
+        "Light": "neutral/5",
+        "Dark": "secondary/0"
+      }
+    },
+    {
+      "path": "color/tertiary",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-tertiary",
+      "aliases": {
+        "Light": "tertiary/1",
+        "Dark": "tertiary/3"
+      }
+    },
+    {
+      "path": "color/background",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-background",
+      "aliases": {
+        "Light": "neutral/6",
+        "Dark": "neutral/0"
+      }
+    },
+    {
+      "path": "color/surface",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-surface",
+      "aliases": {
+        "Light": "neutral/5",
+        "Dark": "neutral/1"
+      }
+    },
+    {
+      "path": "color/surface-raised",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-surface-raised",
+      "aliases": {
+        "Light": "neutral/7",
+        "Dark": "neutral/2"
+      }
+    },
+    {
+      "path": "color/on-surface",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-surface",
+      "aliases": {
+        "Light": "neutral/0",
+        "Dark": "neutral/4"
+      }
+    },
+    {
+      "path": "color/outline",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-outline",
+      "aliases": {
+        "Light": "neutral/3",
+        "Dark": "neutral/3"
+      }
+    },
+    {
+      "path": "color/error",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-error",
+      "aliases": {
+        "Light": "error/1",
+        "Dark": "error/3"
+      }
+    },
+    {
+      "path": "color/primary-hover",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-primary-hover",
+      "aliases": {
+        "Light": "primary/0",
+        "Dark": "primary/4"
+      }
+    },
+    {
+      "path": "color/primary-pressed",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-primary-pressed",
+      "aliases": {
+        "Light": "primary/pressed-light",
+        "Dark": "primary/pressed-dark"
+      }
+    },
+    {
+      "path": "color/primary-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-primary-container",
+      "aliases": {
+        "Light": "primary/4",
+        "Dark": "primary/0"
+      }
+    },
+    {
+      "path": "color/on-primary-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-primary-container",
+      "aliases": {
+        "Light": "primary/0",
+        "Dark": "primary/4"
+      }
+    },
+    {
+      "path": "color/secondary-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-secondary-container",
+      "aliases": {
+        "Light": "secondary/4",
+        "Dark": "secondary/0"
+      }
+    },
+    {
+      "path": "color/on-secondary-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-secondary-container",
+      "aliases": {
+        "Light": "secondary/0",
+        "Dark": "secondary/4"
+      }
+    },
+    {
+      "path": "color/tertiary-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-tertiary-container",
+      "aliases": {
+        "Light": "tertiary/4",
+        "Dark": "tertiary/0"
+      }
+    },
+    {
+      "path": "color/on-tertiary-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-tertiary-container",
+      "aliases": {
+        "Light": "tertiary/0",
+        "Dark": "tertiary/4"
+      }
+    },
+    {
+      "path": "color/error-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-error-container",
+      "aliases": {
+        "Light": "error/4",
+        "Dark": "error/0"
+      }
+    },
+    {
+      "path": "color/on-error-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-error-container",
+      "aliases": {
+        "Light": "error/0",
+        "Dark": "error/4"
+      }
+    },
+    {
+      "path": "color/on-surface-muted",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-surface-muted",
+      "aliases": {
+        "Light": "neutral/2",
+        "Dark": "neutral/4"
+      }
+    },
+    {
+      "path": "color/disabled-container",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-disabled-container",
+      "aliases": {
+        "Light": "neutral/7",
+        "Dark": "neutral/2"
+      }
+    },
+    {
+      "path": "color/on-disabled",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-disabled",
+      "aliases": {
+        "Light": "neutral/3",
+        "Dark": "neutral/3"
+      }
+    },
+    {
+      "path": "color/focus",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-focus",
+      "aliases": {
+        "Light": "primary/1",
+        "Dark": "primary/3"
+      }
+    },
+    {
+      "path": "color/selected",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-selected",
+      "aliases": {
+        "Light": "primary/4",
+        "Dark": "primary/0"
+      }
+    },
+    {
+      "path": "color/on-selected",
+      "collection": "Semantic colors",
+      "type": "color",
+      "css": "--al-color-on-selected",
+      "aliases": {
+        "Light": "primary/0",
+        "Dark": "primary/4"
+      }
+    },
+    {
+      "path": "space/0",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-0",
+      "values": {
+        "Mode 1": 0
+      }
+    },
+    {
+      "path": "space/4",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-4",
+      "values": {
+        "Mode 1": 4
+      }
+    },
+    {
+      "path": "space/8",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-8",
+      "values": {
+        "Mode 1": 8
+      }
+    },
+    {
+      "path": "space/12",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-12",
+      "values": {
+        "Mode 1": 12
+      }
+    },
+    {
+      "path": "space/16",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-16",
+      "values": {
+        "Mode 1": 16
+      }
+    },
+    {
+      "path": "space/20",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-20",
+      "values": {
+        "Mode 1": 20
+      }
+    },
+    {
+      "path": "space/24",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-24",
+      "values": {
+        "Mode 1": 24
+      }
+    },
+    {
+      "path": "space/32",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-32",
+      "values": {
+        "Mode 1": 32
+      }
+    },
+    {
+      "path": "space/48",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-48",
+      "values": {
+        "Mode 1": 48
+      }
+    },
+    {
+      "path": "space/64",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-space-64",
+      "values": {
+        "Mode 1": 64
+      }
+    },
+    {
+      "path": "radius/0",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-radius-0",
+      "values": {
+        "Mode 1": 0
+      }
+    },
+    {
+      "path": "radius/6",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-radius-6",
+      "values": {
+        "Mode 1": 6
+      }
+    },
+    {
+      "path": "radius/8",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-radius-8",
+      "values": {
+        "Mode 1": 8
+      }
+    },
+    {
+      "path": "radius/12",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-radius-12",
+      "values": {
+        "Mode 1": 12
+      }
+    },
+    {
+      "path": "radius/16",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-radius-16",
+      "values": {
+        "Mode 1": 16
+      }
+    },
+    {
+      "path": "radius/24",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-radius-24",
+      "values": {
+        "Mode 1": 24
+      }
+    },
+    {
+      "path": "radius/32",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-radius-32",
+      "values": {
+        "Mode 1": 32
+      }
+    },
+    {
+      "path": "radius/999",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-radius-999",
+      "values": {
+        "Mode 1": 999
+      }
+    },
+    {
+      "path": "size/control-compact",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-size-control-compact",
+      "values": {
+        "Mode 1": 32
+      }
+    },
+    {
+      "path": "size/control-standard",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-size-control-standard",
+      "values": {
+        "Mode 1": 40
+      }
+    },
+    {
+      "path": "size/control-comfortable",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-size-control-comfortable",
+      "values": {
+        "Mode 1": 48
+      }
+    },
+    {
+      "path": "stroke/1",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-stroke-1",
+      "values": {
+        "Mode 1": 1
+      }
+    },
+    {
+      "path": "stroke/2",
+      "collection": "Dimensions",
+      "type": "dimension",
+      "unit": "px",
+      "css": "--al-stroke-2",
+      "values": {
+        "Mode 1": 2
+      }
+    },
+    {
+      "path": "button/filled/background",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-filled-background",
+      "aliases": {
+        "Value": "color/primary"
+      }
+    },
+    {
+      "path": "button/filled/background-hover",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-filled-background-hover",
+      "aliases": {
+        "Value": "color/primary-hover"
+      }
+    },
+    {
+      "path": "button/filled/background-pressed",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-filled-background-pressed",
+      "aliases": {
+        "Value": "color/primary-pressed"
+      }
+    },
+    {
+      "path": "button/filled/foreground",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-filled-foreground",
+      "aliases": {
+        "Value": "color/on-primary"
+      }
+    },
+    {
+      "path": "button/tonal/background",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-tonal-background",
+      "aliases": {
+        "Value": "color/primary-container"
+      }
+    },
+    {
+      "path": "button/tonal/foreground",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-tonal-foreground",
+      "aliases": {
+        "Value": "color/on-primary-container"
+      }
+    },
+    {
+      "path": "button/outline/foreground",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-outline-foreground",
+      "aliases": {
+        "Value": "color/primary"
+      }
+    },
+    {
+      "path": "button/outline/border",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-outline-border",
+      "aliases": {
+        "Value": "color/outline"
+      }
+    },
+    {
+      "path": "button/disabled/background",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-disabled-background",
+      "aliases": {
+        "Value": "color/disabled-container"
+      }
+    },
+    {
+      "path": "button/disabled/foreground",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-disabled-foreground",
+      "aliases": {
+        "Value": "color/on-disabled"
+      }
+    },
+    {
+      "path": "button/focus/border",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-focus-border",
+      "aliases": {
+        "Value": "color/focus"
+      }
+    },
+    {
+      "path": "button/connected/background",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-connected-background",
+      "aliases": {
+        "Value": "color/surface"
+      }
+    },
+    {
+      "path": "button/connected/background-selected",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-connected-background-selected",
+      "aliases": {
+        "Value": "color/selected"
+      }
+    },
+    {
+      "path": "button/connected/foreground-selected",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-button-connected-foreground-selected",
+      "aliases": {
+        "Value": "color/on-selected"
+      }
+    },
+    {
+      "path": "field/background",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-field-background",
+      "aliases": {
+        "Value": "color/surface"
+      }
+    },
+    {
+      "path": "field/foreground",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-field-foreground",
+      "aliases": {
+        "Value": "color/on-surface"
+      }
+    },
+    {
+      "path": "field/placeholder",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-field-placeholder",
+      "aliases": {
+        "Value": "color/on-surface-muted"
+      }
+    },
+    {
+      "path": "field/border",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-field-border",
+      "aliases": {
+        "Value": "color/outline"
+      }
+    },
+    {
+      "path": "field/border-focus",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-field-border-focus",
+      "aliases": {
+        "Value": "color/focus"
+      }
+    },
+    {
+      "path": "field/border-error",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-field-border-error",
+      "aliases": {
+        "Value": "color/error"
+      }
+    },
+    {
+      "path": "field/background-disabled",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-field-background-disabled",
+      "aliases": {
+        "Value": "color/disabled-container"
+      }
+    },
+    {
+      "path": "field/foreground-disabled",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-field-foreground-disabled",
+      "aliases": {
+        "Value": "color/on-disabled"
+      }
+    },
+    {
+      "path": "selection/active",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-selection-active",
+      "aliases": {
+        "Value": "color/primary"
+      }
+    },
+    {
+      "path": "selection/indicator",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-selection-indicator",
+      "aliases": {
+        "Value": "color/on-primary"
+      }
+    },
+    {
+      "path": "selection/focus",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-selection-focus",
+      "aliases": {
+        "Value": "color/focus"
+      }
+    },
+    {
+      "path": "surface/card/background",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-surface-card-background",
+      "aliases": {
+        "Value": "color/surface"
+      }
+    },
+    {
+      "path": "surface/card/background-raised",
+      "collection": "Component tokens",
+      "type": "color",
+      "css": "--al-surface-card-background-raised",
+      "aliases": {
+        "Value": "color/surface-raised"
+      }
+    },
+    {
+      "path": "motion/duration/instant",
+      "collection": "Motion",
+      "type": "duration",
+      "css": "--al-motion-duration-instant",
+      "values": {
+        "Standard": 0,
+        "Reduced": 0
+      },
+      "unit": "ms"
+    },
+    {
+      "path": "motion/duration/quick",
+      "collection": "Motion",
+      "type": "duration",
+      "css": "--al-motion-duration-quick",
+      "values": {
+        "Standard": 120,
+        "Reduced": 0
+      },
+      "unit": "ms"
+    },
+    {
+      "path": "motion/duration/standard",
+      "collection": "Motion",
+      "type": "duration",
+      "css": "--al-motion-duration-standard",
+      "values": {
+        "Standard": 200,
+        "Reduced": 0
+      },
+      "unit": "ms"
+    },
+    {
+      "path": "motion/duration/emphasized",
+      "collection": "Motion",
+      "type": "duration",
+      "css": "--al-motion-duration-emphasized",
+      "values": {
+        "Standard": 320,
+        "Reduced": 0
+      },
+      "unit": "ms"
+    },
+    {
+      "path": "motion/easing/standard",
+      "collection": "Motion",
+      "type": "cubicBezier",
+      "css": "--al-motion-easing-standard",
+      "values": {
+        "Standard": "cubic-bezier(0.2, 0, 0, 1)",
+        "Reduced": "linear"
+      }
+    },
+    {
+      "path": "motion/easing/exit",
+      "collection": "Motion",
+      "type": "cubicBezier",
+      "css": "--al-motion-easing-exit",
+      "values": {
+        "Standard": "cubic-bezier(0.4, 0, 1, 1)",
+        "Reduced": "linear"
+      }
+    }
+  ]
+}

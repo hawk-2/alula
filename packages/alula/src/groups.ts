@@ -1,0 +1,260 @@
+import { LitElement, css, html } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
+import { AlControl, AlFormControl, focus, foundation } from './base.js';
+import { actionStyle } from './actions.js';
+import { AlRadio } from './choices.js';
+
+function nextItem<T extends HTMLElement>(event: KeyboardEvent, items: T[], vertical: boolean) {
+  const current = items.findIndex(item => event.composedPath().includes(item));
+  if (current < 0 || !items.length) return undefined;
+  const rtl = getComputedStyle(items[current]).direction === 'rtl';
+  const forward = vertical ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
+  const backward = vertical ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft';
+  switch (event.key) {
+    case 'Home': return items[0];
+    case 'End': return items.at(-1);
+    case forward: return items[(current + 1) % items.length];
+    case backward: return items[(current + items.length - 1) % items.length];
+    default: return undefined;
+  }
+}
+
+const selectionStyle = css`
+  button {
+    --_background: var(--al-button-connected-background, white);
+    --_foreground: var(--al-color-on-surface, #141519);
+    --_hover: var(--al-color-surface-raised, #d9dce5);
+    --al-action-radius: 12px;
+  }
+  :host([selected]) button:not(:disabled) {
+    --_background: var(--al-button-connected-background-selected, #e0e7ff);
+    --_foreground: var(--al-button-connected-foreground-selected, #19274a);
+    --_hover: var(--_background);
+  }
+  @media (forced-colors: active) {
+    :host([selected]) button { outline: 2px solid Highlight; outline-offset: -3px; }
+  }
+`;
+
+/** @customElement al-segment
+ * @slot - Segment label
+ * @csspart control - Native button
+ */
+export class AlSegment extends AlControl {
+  static override properties = {
+    ...AlControl.properties, value: {}, selected: { type: Boolean, reflect: true },
+    position: { state: true }, radio: { state: true }, tabStop: { state: true },
+  };
+  static override styles = [foundation, actionStyle, selectionStyle, focus, css`
+    button[data-position] { --al-action-radius: 6px; --al-action-pressed-radius: 0px; }
+    button[data-position="first"], button[data-position="single"] { border-start-start-radius: 24px; border-end-start-radius: 24px; }
+    button[data-position="last"], button[data-position="single"] { border-start-end-radius: 24px; border-end-end-radius: 24px; }
+    button[data-position="first"]:active, button[data-position="single"]:active { border-start-start-radius: 8px; border-end-start-radius: 8px; }
+    button[data-position="last"]:active, button[data-position="single"]:active { border-start-end-radius: 8px; border-end-end-radius: 8px; }
+  `];
+  value = '';
+  selected = false;
+  position?: string;
+  radio = false;
+  tabStop?: number;
+  private activate() {
+    if (this.parentElement?.localName === 'al-segment-group') return;
+    this.selected = !this.selected;
+    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  }
+  protected override render() {
+    return html`<button type="button" part="control" data-position=${ifDefined(this.position)}
+      role=${ifDefined(this.radio ? 'radio' : undefined)} aria-checked=${ifDefined(this.radio ? this.selected : undefined)}
+      aria-pressed=${ifDefined(this.radio ? undefined : this.selected)} ?disabled=${this.disabled}
+      tabindex=${ifDefined(this.tabStop)} aria-label=${ifDefined(this.controlLabel)} @click=${this.activate}><slot></slot></button>`;
+  }
+}
+
+/** @customElement al-segment-group
+ * @slot - Segments
+ * @fires change - User selection changed
+ */
+export class AlSegmentGroup extends LitElement {
+  static override properties = { mode: { reflect: true }, value: {}, values: { attribute: false }, label: { attribute: 'aria-label' } };
+  static override styles = css`div { display: inline-flex; flex-wrap: wrap; gap: var(--al-space-4, 4px); }`;
+  mode: 'single' | 'multiple' = 'single';
+  value?: string;
+  values?: string[];
+  label = '';
+  private get items() { return Array.from(this.children).filter((item): item is AlSegment => item instanceof AlSegment); }
+  private sync() {
+    const items = this.items;
+    if (!items.length) return;
+    this.value ??= items.find(item => item.selected)?.value ?? '';
+    this.values ??= items.filter(item => item.selected).map(item => item.value);
+    const single = this.mode !== 'multiple';
+    const focusItem = items.find(item => item.value === this.value && !item.disabled) ?? items.find(item => !item.disabled);
+    items.forEach((item, index) => {
+      item.selected = single ? this.value === item.value : this.values!.includes(item.value);
+      item.radio = single;
+      item.tabStop = single ? (item === focusItem ? 0 : -1) : undefined;
+      item.position = items.length === 1 ? 'single' : index === 0 ? 'first' : index === items.length - 1 ? 'last' : 'middle';
+    });
+  }
+  protected override updated() { this.sync(); }
+  private select(item: AlSegment) {
+    if (item.disabled) return;
+    if (this.mode === 'multiple') {
+      this.values = item.selected ? this.values!.filter(value => value !== item.value) : [...this.values!, item.value];
+    } else {
+      if (this.value === item.value) return;
+      this.value = item.value;
+    }
+    this.sync();
+    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  }
+  private onClick(event: Event) {
+    const item = this.items.find(item => event.composedPath().includes(item));
+    if (item) this.select(item);
+  }
+  private onKey(event: KeyboardEvent) {
+    if (this.mode === 'multiple') return;
+    const next = nextItem(event, this.items.filter(item => !item.disabled), false);
+    if (next) { event.preventDefault(); this.select(next); next.focus(); }
+  }
+  protected override render() {
+    return html`<div role=${this.mode === 'multiple' ? 'group' : 'radiogroup'} aria-label=${ifDefined(this.label || undefined)}
+      @click=${this.onClick} @keydown=${this.onKey}><slot @slotchange=${this.sync}></slot></div>`;
+  }
+}
+
+/** @customElement al-radio-group
+ * @slot - Radio controls
+ * @fires change - User selection changed
+ */
+export class AlRadioGroup extends AlFormControl {
+  static override properties = { ...AlFormControl.properties, value: {}, label: {} };
+  static override styles = [foundation, css`div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }`];
+  value?: string;
+  label = '';
+  private defaultValue?: string;
+  private get radios() { return Array.from(this.children).filter((item): item is AlRadio => item instanceof AlRadio); }
+  private sync() {
+    const radios = this.radios;
+    if (!radios.length) return;
+    this.defaultValue ??= this.getAttribute('value') ?? radios.find(radio => radio.checked)?.value ?? '';
+    this.value ??= this.defaultValue;
+    const selected = radios.find(item => item.value === this.value);
+    const focusItem = selected && !selected.disabled ? selected : radios.find(radio => !radio.disabled);
+    for (const radio of radios) radio.configure(radio === selected, radio === focusItem ? 0 : -1, this.effectivelyDisabled);
+    const validSelection = selected && !selected.disabled;
+    this.internals.setFormValue(!this.effectivelyDisabled && validSelection ? selected.value : null);
+    const missing = this.required && !validSelection && !this.effectivelyDisabled;
+    this.internals.setValidity(missing ? { valueMissing: true } : {}, missing ? 'Choose an option.' : '');
+  }
+  protected override updated() { this.sync(); }
+  override focus(options?: FocusOptions) {
+    (this.radios.find(radio => radio.checked && !radio.disabled) ?? this.radios.find(radio => !radio.disabled))?.focus(options);
+  }
+  formResetCallback() { this.value = this.defaultValue; this.sync(); }
+  formStateRestoreCallback(state: string | File | FormData | null) {
+    if (typeof state === 'string') { this.value = state; this.sync(); }
+  }
+  private onInput(event: Event) {
+    const radio = this.radios.find(radio => event.composedPath().includes(radio));
+    if (radio) { this.value = radio.value; this.sync(); }
+  }
+  private onKey(event: KeyboardEvent) {
+    const radios = this.radios.filter(radio => !radio.disabled && !this.effectivelyDisabled);
+    const radio = nextItem(event, radios, false) ?? nextItem(event, radios, true);
+    if (radio) { event.preventDefault(); radio.focus(); radio.click(); }
+  }
+  protected override render() {
+    return html`<div role="radiogroup" aria-required=${this.required} aria-label=${ifDefined(this.formLabel || this.label || undefined)}
+      @keydown=${this.onKey} @input=${this.onInput}><slot @slotchange=${this.sync}></slot></div>`;
+  }
+}
+
+/** @customElement al-tab
+ * @slot - Tab label
+ * @csspart control - Tab button
+ * @csspart indicator - Selection underline
+ */
+export class AlTab extends AlControl {
+  static override properties = { ...AlControl.properties, value: {}, selected: { type: Boolean, reflect: true } };
+  static override styles = [foundation, actionStyle, selectionStyle, focus, css`
+    button { flex-direction: column; min-block-size: 44px; gap: 4px; --_background: transparent; }
+    :host([selected]) [part=indicator] { background: var(--al-color-primary, #344b80); }
+    [part=indicator] { inline-size: 32px; block-size: 3px; border-radius: 999px; }
+  `];
+  value = '';
+  selected = false;
+  protected override render() {
+    return html`<button type="button" part="control" tabindex="-1" aria-hidden="true" ?disabled=${this.disabled}>
+      <slot></slot><span part="indicator"></span></button>`;
+  }
+  override focus(options?: FocusOptions) { HTMLElement.prototype.focus.call(this, options); }
+  static override shadowRootOptions: ShadowRootInit = { mode: 'open' };
+}
+
+/**
+ * @customElement al-tabs
+ * @slot tabs - Tab elements
+ * @slot - Panel elements with data-al-panel matching tab values
+ * @fires change - User selected a tab
+ */
+export class AlTabs extends LitElement {
+  static override properties = { value: {}, orientation: { reflect: true }, label: { attribute: 'aria-label' } };
+  static override styles = [focus, css`
+    [role=tablist] { display: flex; gap: 4px; flex-wrap: wrap; }
+    :host([orientation=vertical]) [role=tablist] { flex-direction: column; align-items: start; }
+    ::slotted(al-tab:focus-visible) { outline: 2px solid var(--al-color-focus, #344b80); outline-offset: 2px; border-radius: 12px; }
+    ::slotted([hidden]) { display: none !important; }
+  `];
+  value?: string;
+  orientation: 'horizontal' | 'vertical' = 'horizontal';
+  label = '';
+  private static serial = 0;
+  private panelIdPrefix = `al-tabs-${++AlTabs.serial}`;
+  private get tabs() { return Array.from(this.children).filter((item): item is AlTab => item instanceof AlTab && item.slot === 'tabs'); }
+  private sync() {
+    const tabs = this.tabs;
+    const active = tabs.find(tab => !tab.disabled && tab.value === this.value) ??
+      tabs.find(tab => !tab.disabled && tab.selected) ?? tabs.find(tab => !tab.disabled);
+    this.value = active?.value;
+    const panels = Array.from(this.querySelectorAll<HTMLElement>(':scope > [data-al-panel]'));
+    tabs.forEach((tab, index) => {
+      const panel = panels.find(panel => panel.dataset.alPanel === tab.value);
+      tab.id ||= `${this.panelIdPrefix}-tab-${index}`;
+      tab.selected = tab === active;
+      tab.setAttribute('role', 'tab');
+      tab.tabIndex = tab.selected ? 0 : -1;
+      tab.setAttribute('aria-selected', String(tab.selected));
+      tab.setAttribute('aria-disabled', String(tab.disabled));
+      if (panel) {
+        panel.id ||= `${this.panelIdPrefix}-panel-${index}`;
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.hidden = !tab.selected;
+        panel.tabIndex = 0;
+        tab.setAttribute('aria-controls', panel.id);
+      } else tab.removeAttribute('aria-controls');
+    });
+    for (const panel of panels) if (!tabs.some(tab => tab.value === panel.dataset.alPanel)) panel.hidden = true;
+  }
+  protected override updated() { this.sync(); }
+  private select(tab: AlTab) {
+    if (tab.disabled || tab.value === this.value) return;
+    this.value = tab.value;
+    this.sync();
+    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  }
+  private onClick(event: Event) {
+    const tab = this.tabs.find(tab => event.composedPath().includes(tab));
+    if (tab && !tab.disabled) { this.select(tab); tab.focus(); }
+  }
+  private onKey(event: KeyboardEvent) {
+    const next = nextItem(event, this.tabs.filter(tab => !tab.disabled), this.orientation === 'vertical');
+    if (next) { event.preventDefault(); this.select(next); next.focus(); }
+  }
+  protected override render() {
+    return html`<div role="tablist" aria-orientation=${this.orientation} aria-label=${ifDefined(this.label || undefined)}
+      @click=${this.onClick} @keydown=${this.onKey}><slot name="tabs" @slotchange=${this.sync}></slot></div>
+      <slot @slotchange=${this.sync}></slot>`;
+  }
+}

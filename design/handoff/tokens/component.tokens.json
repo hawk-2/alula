@@ -1,0 +1,132 @@
+{
+  "button": {
+    "filled": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.primary}"
+      },
+      "background-hover": {
+        "$type": "color",
+        "$value": "{color.primary-hover}"
+      },
+      "background-pressed": {
+        "$type": "color",
+        "$value": "{color.primary-pressed}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.on-primary}"
+      }
+    },
+    "tonal": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.primary-container}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.on-primary-container}"
+      }
+    },
+    "outline": {
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.primary}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.outline}"
+      }
+    },
+    "disabled": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.disabled-container}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.on-disabled}"
+      }
+    },
+    "focus": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.focus}"
+      }
+    },
+    "connected": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "background-selected": {
+        "$type": "color",
+        "$value": "{color.selected}"
+      },
+      "foreground-selected": {
+        "$type": "color",
+        "$value": "{color.on-selected}"
+      }
+    }
+  },
+  "field": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.surface}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{color.on-surface}"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.on-surface-muted}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.outline}"
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "{color.focus}"
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.error}"
+    },
+    "background-disabled": {
+      "$type": "color",
+      "$value": "{color.disabled-container}"
+    },
+    "foreground-disabled": {
+      "$type": "color",
+      "$value": "{color.on-disabled}"
+    }
+  },
+  "selection": {
+    "active": {
+      "$type": "color",
+      "$value": "{color.primary}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.on-primary}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.focus}"
+    }
+  },
+  "surface": {
+    "card": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "background-raised": {
+        "$type": "color",
+        "$value": "{color.surface-raised}"
+      }
+    }
+  }
+}

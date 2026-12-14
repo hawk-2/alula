@@ -1,16 +1,29 @@
 {
   "name": "alula-workspace",
-  "version": "0.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
+  "packageManager": "bun@1.4.5",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "scripts": {
-    "build": "bun run --filter '*' build",
-    "check": "bun run --filter '*' check",
-    "test": "bun run --filter '*' test"
-  }
+    "build": "bun scripts/build.ts",
+    "check": "tsc --noEmit -p tsconfig.json && bun scripts/tokens.ts --check",
+    "test": "bun test tests/unit && playwright test",
+    "dev": "bun apps/playground/server.ts",
+    "storybook": "bun --cwd apps/storybook run dev",
+    "build:storybook": "bun --cwd apps/storybook run build"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "lit": "3.3.3",
+    "style-dictionary": "5.8.0",
+    "@custom-elements-manifest/analyzer": "latest",
+    "@playwright/test": "latest",
+    "@axe-core/playwright": "latest",
+    "@types/bun": "1.4.5"
+  },
+  "customElements": "packages/alula/dist/custom-elements.json"
 }

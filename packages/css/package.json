@@ -1,0 +1,22 @@
+{
+  "name": "@hawk2/alula-css",
+  "version": "1.0.0-rc.1",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@hawk2/alula-tokens": "1.0.0-rc.1"
+  }
+}

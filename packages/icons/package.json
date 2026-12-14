@@ -1,0 +1,21 @@
+{
+  "name": "@hawk2/alula-icons",
+  "version": "1.0.0-rc.1",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "devDependencies": {
+    "lucide-static": "1.91.0"
+  }
+}

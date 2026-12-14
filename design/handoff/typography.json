@@ -1,0 +1,95 @@
+{
+  "source": "Figma local text styles (separate from the 113 variables)",
+  "styles": [
+    {
+      "name": "Display",
+      "fontFamily": "Manrope",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
+      "fontSizePx": 48,
+      "lineHeightPx": 56,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Headline",
+      "fontFamily": "Manrope",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
+      "fontSizePx": 32,
+      "lineHeightPx": 40,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Title",
+      "fontFamily": "Manrope",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
+      "fontSizePx": 24,
+      "lineHeightPx": 32,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Body",
+      "fontFamily": "Inter",
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "fontSizePx": 14,
+      "lineHeightPx": 20,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Label",
+      "fontFamily": "Inter",
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "fontSizePx": 12,
+      "lineHeightPx": 16,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "UI / Control label",
+      "fontFamily": "Inter",
+      "fontStyle": "Medium",
+      "fontWeight": 500,
+      "fontSizePx": 14,
+      "lineHeightPx": 20,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "UI / Supporting text",
+      "fontFamily": "Inter",
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "fontSizePx": 12,
+      "lineHeightPx": 16,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "UI / Section label",
+      "fontFamily": "Inter",
+      "fontStyle": "Medium",
+      "fontWeight": 500,
+      "fontSizePx": 12,
+      "lineHeightPx": 16,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "UI / Card title",
+      "fontFamily": "Inter",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
+      "fontSizePx": 18,
+      "lineHeightPx": 24,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "UI / Status title",
+      "fontFamily": "Inter",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
+      "fontSizePx": 16,
+      "lineHeightPx": 24,
+      "letterSpacingPercent": 0
+    }
+  ]
+}

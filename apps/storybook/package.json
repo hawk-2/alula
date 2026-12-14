@@ -1,0 +1,14 @@
+{
+  "name": "alula-storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build"
+  },
+  "devDependencies": {
+    "storybook": "11.0.5",
+    "@storybook/web-components-vite": "11.0.5",
+    "vite": "8.4.2"
+  }
+}

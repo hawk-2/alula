@@ -1,0 +1,29 @@
+:root {
+  --al-font-display: Manrope, system-ui, sans-serif;
+  --al-font-interface: Inter, system-ui, sans-serif;
+}
+:root, [data-al-density="standard"] {
+  --al-control-height: var(--al-size-control-standard); --al-density-radius: var(--al-radius-12); --al-density-padding: var(--al-space-16);
+}
+[data-al-density="compact"] { --al-control-height: var(--al-size-control-compact); --al-density-radius: var(--al-radius-8); --al-density-padding: var(--al-space-12); }
+[data-al-density="comfortable"] { --al-control-height: var(--al-size-control-comfortable); --al-density-radius: var(--al-radius-24); --al-density-padding: var(--al-space-20); }
+.al-surface {
+  background: var(--al-color-background);
+  color: var(--al-color-on-surface);
+  font: 400 0.875rem/1.4286 var(--al-font-interface);
+}
+.al-table { width: 100%; border-collapse: collapse; color: var(--al-color-on-surface); background: var(--al-color-surface); }
+.al-table caption { text-align: start; padding: var(--al-space-12); }
+.al-table :is(th, td) {
+  box-sizing: border-box;
+  height: var(--al-control-height);
+  padding: var(--al-space-8) var(--al-space-16);
+  border-block-end: var(--al-stroke-1) solid var(--al-color-outline);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.al-table tbody tr:hover { background: var(--al-color-surface-raised); }
+.al-table tbody tr[data-selected] { background: var(--al-color-selected); color: var(--al-color-on-selected); }
+@media (forced-colors: active) {
+  .al-table tbody tr[data-selected] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
