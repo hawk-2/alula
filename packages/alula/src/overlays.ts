@@ -273,6 +273,7 @@ export class AlTooltip extends LitElement {
  * @csspart header - Title wrapper
  * @csspart body - Body wrapper
  * @csspart footer - Action wrapper
+ * @csspart close-button - Default close action shown without a footer slot
  * @fires close - Native dialog closed
  */
 export class AlDialog extends LitElement {
@@ -280,13 +281,19 @@ export class AlDialog extends LitElement {
   static override styles = [foundation, focus, css`
     dialog { max-inline-size: min(32rem, calc(100vw - 32px)); inline-size: 100%; max-block-size: calc(100dvh - 32px);
       padding: 24px; color: inherit; background: var(--al-color-surface, white);
-      border: 1px solid var(--al-color-outline, #777b89); border-radius: 16px; overflow: auto; }
+      border: 1px solid var(--al-color-outline, #777b89); border-radius: var(--al-radius-24, 24px); overflow: auto; }
     dialog::backdrop { background: var(--al-dialog-backdrop, #14151980); }
     header { font-size: 1.125rem; font-weight: 700; }
     [part=body] { margin-block: 12px; }
     footer { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-    footer button { min-height: 40px; padding-inline: 16px; border: 1px solid transparent; border-radius: 12px;
-      background: var(--al-button-tonal-background, #e0e7ff); color: var(--al-button-tonal-foreground, #19274a); }
+    [part=close-button] {
+      min-block-size: 40px; padding: 4px 20px; border: 1px solid transparent; border-radius: 999px;
+      background: var(--al-button-tonal-background, #e0e7ff); color: var(--al-button-tonal-foreground, #19274a);
+      font-weight: 500;
+    }
+    [part=close-button]:hover { background: var(--al-color-selected, #e0e7ff); }
+    [part=close-button]:active { border-radius: var(--al-radius-16, 16px); }
+    @media (forced-colors: active) { [part=close-button] { border-color: ButtonText; } }
   `];
   open = false;
   modal = true;
@@ -328,7 +335,7 @@ export class AlDialog extends LitElement {
       <header id="title" part="header"><slot name="title"></slot></header>
       <div id="description"><slot name="description"></slot></div>
       <section part="body"><slot></slot></section>
-      <footer part="footer"><slot name="footer"><button type="button" @click=${() => this.close()}>Close</button></slot></footer>
+      <footer part="footer"><slot name="footer"><button part="close-button" type="button" @click=${() => this.close()}>Close</button></slot></footer>
     </dialog>`;
   }
 }

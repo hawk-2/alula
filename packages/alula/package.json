@@ -24,5 +24,6 @@
   ],
   "peerDependencies": {
     "lit": "^3.3.3"
-  }
+  },
+  "customElements": "dist/custom-elements.json"
 }

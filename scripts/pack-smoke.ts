@@ -41,9 +41,22 @@ try {
   await $`${resolve('node_modules/.bin/tsc')} --target es2022 --module nodenext --strict --noEmit check.ts`.cwd(consumer);
   const css = await Bun.file(resolve(consumer, 'node_modules/@hawk2/alula-css/dist/styles.css')).text();
   assert(css.includes('--al-button-filled-background'));
-  const manifest = await Bun.file(resolve(consumer, 'node_modules/@hawk2/alula/dist/custom-elements.json')).json();
-  const declarations = manifest.modules.flatMap((module: any) => module.declarations ?? []).filter((decl: any) => decl.tagName);
-  assert.equal(new Set(declarations.map((decl: any) => decl.tagName)).size, 27);
+  const componentRoot = resolve(consumer, 'node_modules/@hawk2/alula');
+  const packageJson = await Bun.file(resolve(componentRoot, 'package.json')).json();
+  const manifest = await Bun.file(resolve(componentRoot, packageJson.customElements)).json();
+  const declarations = new Map<string, string>();
+  const definitions = new Map<string, string>();
+  for (const module of manifest.modules) {
+    assert(await Bun.file(resolve(componentRoot, module.path)).exists(), module.path);
+    for (const declaration of module.declarations ?? []) {
+      if (declaration.tagName) declarations.set(declaration.tagName, module.path);
+    }
+    for (const entry of module.exports ?? []) {
+      if (entry.kind === 'custom-element-definition') definitions.set(entry.name, entry.declaration.module);
+    }
+  }
+  assert.equal(declarations.size, 27);
+  assert.deepEqual(definitions, declarations);
   const talonPath = resolve(process.env.ALULA_TALON_ROOT ?? '../talon');
   const hasTalon = await Bun.file(resolve(talonPath, 'index.html')).exists();
   server = Bun.spawn(['bun', 'apps/playground/server.ts'], {

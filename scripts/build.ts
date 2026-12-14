@@ -26,3 +26,24 @@ for (const name of iconNames) await copyFile(
   `packages/icons/node_modules/lucide-static/icons/${name}.svg`, `packages/icons/dist/svg/${name}.svg`);
 await copyFile('packages/icons/node_modules/lucide-static/LICENSE', 'packages/icons/NOTICE');
 await $`bun run cem analyze --globs "packages/alula/src/*.ts" --outdir packages/alula/dist`;
+
+const manifestPath = 'packages/alula/dist/custom-elements.json';
+const manifest = await Bun.file(manifestPath).json();
+const registrations = [];
+for (const module of manifest.modules) {
+  for (const declaration of module.declarations ?? []) {
+    if (!declaration.tagName) continue;
+    registrations.push({
+      kind: 'custom-element-definition',
+      name: declaration.tagName,
+      declaration: { name: declaration.name, module: module.path },
+    });
+  }
+}
+manifest.modules.find((module: { path: string }) => module.path.endsWith('/register.ts')).exports = registrations;
+await Bun.write(manifestPath, JSON.stringify(manifest, (key, value) => {
+  if ((key === 'path' || key === 'module') && typeof value === 'string') {
+    return value.replace(/^\/?packages\/alula\/src\/(.+)\.(?:ts|js)$/, 'dist/$1.js');
+  }
+  return value;
+}) + '\n');

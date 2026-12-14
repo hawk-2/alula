@@ -8,11 +8,17 @@ Alula is an open-source design system built on native web standards. It provides
 
 ## Component preview
 
-Captured from the running Alula preview in Chromium.
+The desktop and narrow layouts are from the vanilla Alula preview. Storybook shows the same components across interaction states and densities.
 
 | Light | Dark |
 | --- | --- |
 | ![The Alula component preview in light mode, showing buttons, forms, feedback, tabs, and a native table](docs/images/alula-light.png) | ![The same Alula component preview in dark mode](docs/images/alula-dark.png) |
+
+| Narrow layout | Modal dialog |
+| --- | --- |
+| ![The preview at 428 pixels wide, with wrapping actions and feedback stacked in one column](docs/images/alula-mobile.png) | ![The workspace settings dialog in dark mode, with a rounded Close button and the background dimmed](docs/images/alula-dialog.png) |
+
+![Storybook’s Fields story showing empty, filled, invalid, and disabled text fields at compact, standard, and comfortable densities](docs/images/alula-storybook-fields.png)
 
 ## Philosophy
 

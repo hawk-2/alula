@@ -43,6 +43,7 @@ for (const theme of ['light', 'dark']) {
     await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');
     await expect(page.getByRole('dialog', { name: 'Workspace settings' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Close' })).toHaveCSS('border-top-left-radius', '999px');
     await expect(page).toHaveScreenshot(`open-dialog-${theme}.png`, { animations: 'disabled' });
   });
 }
